@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+preview/dist
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+preview/public
+preview/shims/images.json
