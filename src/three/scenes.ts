@@ -135,8 +135,8 @@ export async function viewerScene(st: Stage): Promise<{ scene: Scene3D; api: { s
       resize(w, h) { const a = w / h; sx = Math.min(1, a * 1.12); st.camera.position.set(0, 0.05, 2.95); st.camera.lookAt(0, 0, 0); },
       update(dt, clock) {
         clockNow = clock; swap = Math.min(1, swap + (dt ? dt * 1.7 : 1)); drop = st.drag.dx; st.drag.dx *= st.drag.active ? 0 : 0.92; yaw += drop;
-        const idle = !st.drag.active && clock - st.drag.last > 1.6; if (idle) { if (mode === "spin") yaw += dt * 1.15; else { const goal = (mode === "back" ? Math.PI : 0) + Math.sin(clock * 0.9) * 0.28; const d = Math.atan2(Math.sin(goal - yaw), Math.cos(goal - yaw)); yaw += dt ? d * Math.min(1, dt * 5) : d; } }
-        if (g) { const turn = yaw + (1 - ease.out(swap)) * -5; g.group.rotation.set(st.pointer.y * 0.08, turn, 0); g.group.scale.setScalar(lerp(0.7, 1.08, ease.back(swap))); g.twist = clamp(g.twist * 0.88 + (turn - last) * 1.1, -0.9, 0.9) * (dt ? 1 : 0); last = turn; g.stitch = dt ? span(clock, stitchAt, stitchAt + 1.1) : 1; g.group.position.y = Math.sin(clock * 1.4) * 0.012; g.tick(clock); }
+        const idle = !st.drag.active && clock - st.drag.last > 1.6; if (idle) { if (mode === "spin") yaw += dt * (0.55 + 2.6 * Math.pow(Math.sin(yaw), 2)); else { const goal = (mode === "back" ? Math.PI : 0) + Math.sin(clock * 0.9) * 0.28; const d = Math.atan2(Math.sin(goal - yaw), Math.cos(goal - yaw)); yaw += dt ? d * Math.min(1, dt * 5) : d; } }
+        if (g) { const turn = yaw + (1 - ease.out(swap)) * -5; g.group.rotation.set(st.pointer.y * 0.08, turn, 0); g.group.scale.setScalar(lerp(0.7, 1.08, ease.back(swap))); g.twist = clamp(g.twist * 0.88 + (turn - last) * 0.7, -0.5, 0.5) * (dt ? 1 : 0); last = turn; g.stitch = dt ? span(clock, stitchAt, stitchAt + 1.1) : 1; g.group.position.y = Math.sin(clock * 1.4) * 0.012; g.tick(clock); }
         ring.ring.rotation.z = clock * 1.3; hold.scale.setScalar(sx);
       }, dispose() { gone = true; },
     },

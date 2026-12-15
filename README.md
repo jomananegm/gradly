@@ -22,18 +22,6 @@ npm run dev                  # http://localhost:3000
 | `npm run images` | Rebuilds `public/images` from `assets/source` |
 | `npm run preview:build` | Static single-page preview in `preview/dist`, for sharing only |
 
-## Deploy on GitHub Pages
-
-This repo publishes itself. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the static export in `out/` and deploys it to GitHub Pages at <https://jomananegm.github.io/gradly/>.
-
-To change the site, edit anything under `src/` (prices and copy live in `src/data/`) and commit to `main` on github.com. The workflow rebuilds and republishes in about two minutes. You can also run it by hand from the Actions tab, "Deploy to GitHub Pages", "Run workflow".
-
-The build needs `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ASSET_BASE` set to `https://jomananegm.github.io/gradly` and `/gradly`; both are set in the workflow. Locally:
-
-```bash
-NEXT_PUBLIC_SITE_URL=https://jomananegm.github.io/gradly NEXT_PUBLIC_ASSET_BASE=/gradly npm run build
-```
-
 ## Deploy on Vercel
 
 1. Push this folder to a GitHub repository.
@@ -51,6 +39,7 @@ Any host that runs Node.js works the same way: `npm ci && npm run build && npm s
 | Demo prices to final prices | `priceStatus` in `src/data/config.ts` |
 | Name embroidery, patch prices, shipping, delivery text | `src/data/config.ts` |
 | Faculties, majors, categories, collections | `src/data/taxonomy.ts` |
+| Quiz, patches and card texts | `src/data/play.ts` |
 | Opening 3D show: majors, colours, speed | `src/data/show.ts` |
 | Lookbook, looks and films | `src/data/looks.ts` |
 | FAQ, policies, size charts | `src/data/content.ts` |

@@ -4,7 +4,7 @@ type Part = { p: number[]; h: number[][]; b: number[] };
 /** The supplied emblem, traced from the logo file and given depth. Outlines are untouched. */
 export function emblem(env: THREE.Texture) {
   const g = new THREE.Group(), k = 1 / shape.h, ox = shape.w / 2, oy = shape.h / 2;
-  const mat = new THREE.MeshStandardMaterial({ color: 0x9fa2ad, metalness: 1, roughness: 0.3, envMap: env, envMapIntensity: 0.75 });
+  const mat = new THREE.MeshStandardMaterial({ color: 0xb4b3b6, metalness: 1, roughness: 0.3, envMap: env, envMapIntensity: 0.75 });
   const trace = (path: THREE.Path, a: number[]) => { for (let i = 0; i < a.length; i += 2) { const x = (a[i] - ox) * k, y = (oy - a[i + 1]) * k; if (i) path.lineTo(x, y); else path.moveTo(x, y); } path.closePath(); };
   (shape.parts as Part[]).forEach((part) => {
     const s = new THREE.Shape(); trace(s, part.p); for (const h of part.h) { const q = new THREE.Path(); trace(q, h); s.holes.push(q); }

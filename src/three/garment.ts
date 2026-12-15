@@ -17,7 +17,7 @@ function sheet(key: string, back: boolean, step: number) {
   const pos = new Float32Array(gw * gh * 3), uv = new Float32Array(gw * gh * 2), idx: number[] = [];
   for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
     const n = j * gw + i, u = i / (gw - 1), v = j / (gh - 1), z = at(i, j) * DEPTH;
-    pos.set([(u - 0.5) * W, (0.5 - v) * H, back ? -z * 0.82 : z], n * 3); uv.set([back ? 1 - u : u, 1 - v], n * 2);
+    pos.set([(u - 0.5) * W, (0.5 - v) * H, back ? -z * 0.82 - 0.0015 : z + 0.0015], n * 3); uv.set([back ? 1 - u : u, 1 - v], n * 2);
     if (i && j) { let any = false; for (let b = -2; b <= 1 && !any; b++) for (let a = -2; a <= 1 && !any; a++) { const ii = i + a, jj = j + b; if (ii >= 0 && jj >= 0 && ii < gw && jj < gh && raw(ii, jj) > 0) any = true; } if (any) { const a = n - gw - 1, b = n - gw, c = n - 1; if (back) idx.push(a, b, c, b, n, c); else idx.push(a, c, b, b, c, n); } }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
@@ -29,7 +29,7 @@ export function picture(src: string): Promise<HTMLImageElement> {
   let p = pictures.get(src);
   if (!p) {
     p = (async () => {
-      const e = image(src), cand = e.srcSet?.split(", ").map((x) => x.split(" ")).filter(([, w]) => parseInt(w) <= 900).pop()?.[0] ?? e.src;
+      const e = image(src), cand = e.srcSet?.split(", ").map((x) => x.split(" ")).filter(([, w]) => parseInt(w) <= (Math.min(innerWidth, innerHeight) < 700 ? 900 : 1400)).pop()?.[0] ?? e.src;
       const load = (u: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
       try { const r = await fetch(cand); if (!r.ok) throw 0; return await load(URL.createObjectURL(await r.blob())); } catch { return load(cand); }
     })(); p.catch(() => pictures.delete(src)); pictures.set(src, p);
@@ -49,7 +49,7 @@ const VERT = /* glsl */ `
   transformed.z += sin(uTime * 2.3 + position.x * 6. + position.y * 5.) * .012 * loose;
   transformed.x += sin(uTime * 1.6 + position.y * 4.) * .008;`;
 function cloth(map: THREE.Texture, outline: THREE.Texture, back: boolean, u: U) {
-  const m = new THREE.MeshStandardMaterial({ map, roughness: 0.92, metalness: 0, alphaTest: 0.5, alphaToCoverage: true });
+  const m = new THREE.MeshStandardMaterial({ map, roughness: 0.92, metalness: 0, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u); u.uOutline.value = outline;
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime, uTwist;").replace("#include <begin_vertex>", VERT);

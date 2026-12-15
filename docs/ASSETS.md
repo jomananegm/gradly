@@ -9,7 +9,7 @@
 1. Put your photo in `assets/source` with the same path and name as the one it replaces, for example `assets/source/products/hoodies/capital-navy.png`. PNG, JPG and WebP all work. Delete the old file if the extension changed.
 2. Run `npm run images`.
 
-- **Garment fronts and flat backs** are 1000 x 1200 PNG with a transparent background, garment centred at 90% of the width or height.
+- **Garment fronts and flat backs** are 1600 x 1920 WebP or PNG with a transparent background, garment centred at 90% of the width or height.
 - **Hoodie backs** (`back-navy` and so on) are 1152 x 1534 photos of a plain back. Keep the same framing for all four colours.
 - If a new photo is framed differently, adjust the embroidery position in `src/lib/placement.ts`.
 
@@ -20,7 +20,7 @@ The 3D pieces are built from the flat fronts: `src/data/garment-shapes.json` hol
 Replace `public/video/the-steps.mp4`, `the-stitch.mp4` and `the-jacket.mp4`. Use 4:5, H.264, no sound, under 3 MB. Titles and tagged products are in `src/data/looks.ts`.
 
 ## What every current asset is
-All people and garments come from the GRADLY concept sheets that were supplied. They are **concept visuals**, not photos of finished products. They were cut out, enlarged with an upscaling model and cleaned. No Pinterest or stock images were used.
+All people and garments come from the GRADLY concept sheets that were supplied. They are **concept visuals**, not photos of finished products. They were cut out, enlarged with upscaling models, faces were restored with GFPGAN, fabric surface and grain were added, and the small blurred emblems were replaced with the supplied logo drawn as embroidery. No Pinterest or stock images were used.
 
 ### Replacement checklist
 

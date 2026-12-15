@@ -20,7 +20,7 @@ export function createStage(canvas: HTMLCanvasElement, opts: { draggable?: boole
   const camera = new THREE.PerspectiveCamera(opts.fov ?? 28, 1, 0.1, 60); camera.position.set(0, 0, 6);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8d93a8, 2.1));
   const key = new THREE.DirectionalLight(0xfff1dc, 2.3); key.position.set(2.5, 3, 5); scene.add(key);
-  const fill = new THREE.DirectionalLight(0xaebfff, 0.9); fill.position.set(-4, 1, 3); scene.add(fill);
+  const fill = new THREE.DirectionalLight(0xe6e8f2, 0.8); fill.position.set(-4, 1, 3); scene.add(fill);
   let envTex: THREE.Texture | null = null, s: Scene3D | null = null, raf = 0, last = 0, clock = 0, seen = false, dead = false, slow = 0, frames = 0;
   const pointer = { x: 0, y: 0 }, aim = { x: 0, y: 0 }, drag = { active: false, dx: 0, last: -9 };
   const size = () => {

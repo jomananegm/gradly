@@ -14,7 +14,7 @@ for (const file of (await walk(SRC)).filter((f) => /\.(png|jpe?g|webp)$/i.test(f
   const { width, height, hasAlpha } = await sharp(file).metadata();
   const widths = [...new Set([...WIDTHS.filter((w) => w < width), Math.min(width, 2200)])];
   await mkdir(path.dirname(path.join(OUT, id)), { recursive: true });
-  for (const w of widths) await sharp(file).resize(w).webp({ quality: hasAlpha ? 84 : 78, alphaQuality: 90, effort: 5 }).toFile(path.join(OUT, `${id}-${w}.webp`));
+  for (const w of widths) await sharp(file).resize(w).webp({ quality: hasAlpha ? 86 : 82, alphaQuality: 90, effort: 5 }).toFile(path.join(OUT, `${id}-${w}.webp`));
   manifest[id] = { w: width, h: height, widths };
 }
 await writeFile("src/data/image-manifest.json", JSON.stringify(manifest, null, 1));

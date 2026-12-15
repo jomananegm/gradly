@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Ruler } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Panel } from "@/components/Dialog";
+import { tossCaps } from "@/components/CapToss";
 import { Garment } from "@/components/Garment";
 import { Garment3D } from "@/components/Garment3D";
 import { Img } from "@/components/Img";
@@ -82,7 +83,7 @@ export function ProductView({ slug }: { slug: string }) {
   const ready: Selection = sel.major ? sel : { ...sel, design: null };
   const total = unitPrice(sel) * sel.qty;
   const check = () => { const e = validate(ready, "product"); setErr(e); if (e.size) document.getElementById("size")?.scrollIntoView({ block: "center", behavior: "smooth" }); return isValid(e); };
-  const add = () => { if (!check()) return; cart.add(ready); track("add_to_cart", { item: slug, value: total, currency: commerce.currency }); drawer.set(true); };
+  const add = () => { if (!check()) return; cart.add(ready); track("add_to_cart", { item: slug, value: total, currency: commerce.currency }); tossCaps(0.5, 1); drawer.set(true); };
   const wa = sel.size ? waLink(orderMessage([{ ...ready, key: "", color: sel.color!, size: sel.size } as CartItem])) : undefined;
   const film = films.find((f) => f.products.includes(slug));
   const related = p.pairs.map((s) => getProduct(s)!);

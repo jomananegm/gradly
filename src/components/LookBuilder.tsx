@@ -9,6 +9,7 @@ import { cart, drawer } from "@/lib/cart";
 import { formatPrice, isDemo } from "@/lib/pricing";
 import { track } from "@/lib/analytics";
 import type { Size } from "@/lib/types";
+import { tossCaps } from "./CapToss";
 import { Img } from "./Img";
 
 /** A photo with tappable pieces and one button that adds them together. */
@@ -24,7 +25,7 @@ export function LookBuilder({ look, imageClass = "object-cover" }: { look: Look;
     setTried(true);
     if (!chosen.length || missing.length) return;
     chosen.forEach((s) => cart.add({ slug: s.slug, color: s.color, size: pick[s.slug] as Size, qty: 1, faculty: "business", major: null, year: null, design: null, name: "", patches: [] }));
-    track("add_to_cart", { look: look.id, value: total }); drawer.set(true); setTried(false);
+    track("add_to_cart", { look: look.id, value: total }); tossCaps(0.5, 1); drawer.set(true); setTried(false);
   };
   return (
     <div className="grid lg:grid-cols-[1.15fr_1fr]">

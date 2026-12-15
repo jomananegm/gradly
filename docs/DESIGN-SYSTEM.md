@@ -29,7 +29,8 @@ Sentence case everywhere in the interface. Capitals belong to the embroidery.
 The supplied logo, separated from its background without redrawing. Silver version on navy and photos, one-colour navy version on light. The emblem may stand alone in small spaces, as it does on the garments.
 
 ## Parts
-- **Buttons** `btn` with `btn-navy`, `btn-ivory`, `btn-line`, `btn-wa`. Square corners, 54 px high. A running stitch moves around the inside on hover and focus.
+- **Buttons** `btn` with `btn-navy`, `btn-ivory`, `btn-burgundy`, `btn-line`, `btn-wa`. Sewn patches: corners cut like the block G in the logo, a running stitch inside, and an edge that presses down. Colours come from `--face` and `--ink`.
+- **Play** Fit check quiz, patch pit, GRADLY card, cap toss and Surprise me. Their words and scoring are in `src/data/play.ts`.
 - **Crest** (`Stitch.tsx`): three designs, one mark per major and per faculty, gold or navy thread by garment colour.
 - **Garment** (`Garment.tsx`): a garment image plus embroidery. Positions are in `src/lib/placement.ts`.
 - **Product card, size buttons, swatches, panel, rail, look builder, film card.**

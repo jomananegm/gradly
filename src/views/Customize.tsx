@@ -1,7 +1,9 @@
 "use client";
+import { Dices } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { tossCaps } from "@/components/CapToss";
 import { Garment } from "@/components/Garment";
 import { Garment3D } from "@/components/Garment3D";
 import { Img } from "@/components/Img";
@@ -44,9 +46,14 @@ export function CustomizeView() {
   const add = () => {
     const e = validate(sel, "customize"); setErr(e);
     if (!isValid(e)) { const k = order.find((x) => e[x]); const el = document.getElementById(`c-${k}`); el?.scrollIntoView({ block: "start", behavior: "smooth" }); el?.focus({ preventScroll: true }); return; }
-    cart.add(sel); track("add_to_cart", { item: sel.slug, customized: true, value: total, currency: commerce.currency }); drawer.set(true);
+    cart.add(sel); track("add_to_cart", { item: sel.slug, customized: true, value: total, currency: commerce.currency }); tossCaps(0.5, 1); drawer.set(true);
   };
-  const choice = (on: boolean) => `border text-start transition-colors duration-200 ${on ? "border-navy bg-white shadow-[inset_0_0_0_1px_#101a30]" : "border-silver hover:border-navy"}`;
+  const surprise = () => {
+    const any = <T,>(a: readonly T[]) => a[Math.floor(Math.random() * a.length)];
+    const x = any(products.filter((k) => k.slug !== sel.slug)), fac = faculties[0];
+    set({ slug: x.slug, color: any(x.colors).id, faculty: fac.slug, major: any(fac.majors).slug, design: any(designs).id, size: sel.size && x.sizes[sel.size] !== "off" ? sel.size : null }, "back");
+  };
+  const choice = (on: boolean) => `chip border text-start ${on ? "border-navy bg-white shadow-[inset_0_0_0_1px_#101a30]" : "border-silver hover:border-navy"}`;
   return (
     <div className="pt-[68px] lg:grid lg:grid-cols-[1.25fr_1fr] lg:pt-20">
       <div className="sticky top-0 z-20 h-[44svh] bg-tile lg:top-0 lg:h-[100vh] lg:pt-0">
@@ -56,7 +63,8 @@ export function CustomizeView() {
       </div>
       <div className="gutter pb-40 pt-7 lg:px-12 lg:pb-32 lg:pt-12">
         <h1 className="display-lg">Customize your Gradly</h1>
-        <p className="mb-8 mt-3 max-w-[50ch] text-navy/80">Build it piece by piece. The preview shows design, colour and position. You approve a final layout before anything is made.</p>
+        <p className="mt-3 max-w-[50ch] text-navy/80">Build it piece by piece, or let fate dress you. You approve a final layout before anything is made.</p>
+        <button type="button" onClick={surprise} className="btn btn-burgundy mb-8 mt-5"><Dices size={20} />Surprise me</button>
         <Step id="product" title="Piece" error={err.product}>
           <div className="grid grid-cols-4 gap-2">{products.filter((x) => x.customizable).map((x) => <button key={x.slug} type="button" aria-pressed={x.slug === sel.slug} onClick={() => set({ slug: x.slug, color: x.colors.some((c) => c.id === sel.color) ? sel.color : x.colors[0].id, size: sel.size && x.sizes[sel.size] !== "off" ? sel.size : null })} className={`${choice(x.slug === sel.slug)} p-1.5`}><Img src={x.colors[0].front} alt="" sizes="120px" className="aspect-[4/5] w-full object-contain" /><span className="mt-1 block text-center text-[13px] leading-tight">{x.name.replace(/^The |^Faculty (?=Varsity)/, "")}</span></button>)}</div>
         </Step>
@@ -73,7 +81,7 @@ export function CustomizeView() {
         </Step>
         <Step id="color" title={`Colour: ${colors[sel.color!].name}`} error={err.color}><div className="-ms-1"><Swatches name="Colour" size={38} options={p.colors.map((c) => c.id)} value={sel.color} onChange={(c) => set({ color: c })} /></div></Step>
         <Step id="size" title="Size"><SizePicker id="c-size-g" product={p} value={sel.size} onChange={(s) => set({ size: s })} error={err.size} /><Link href="/size-guide" className="link mt-1 inline-block py-2 text-sm">Open the size guide</Link></Step>
-        <Step id="year" title="Graduation year" error={err.year}><div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Graduation year">{years.map((y) => <button key={y} type="button" role="radio" aria-checked={sel.year === y} onClick={() => set({ year: y }, "back")} className={`heading min-h-12 border px-4 transition-colors ${sel.year === y ? "border-navy bg-navy text-ivory" : "border-[#8d95a3] hover:border-navy"}`}>{y}</button>)}</div></Step>
+        <Step id="year" title="Graduation year" error={err.year}><div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Graduation year">{years.map((y) => <button key={y} type="button" role="radio" aria-checked={sel.year === y} onClick={() => set({ year: y }, "back")} className={`chip heading min-h-12 border px-4 ${sel.year === y ? "border-navy bg-navy text-ivory" : "border-[#8d95a3] hover:border-navy"}`}>{y}</button>)}</div></Step>
         <Step id="name" title="Name (optional)" error={err.name}><label htmlFor="c-nm" className="mb-1 flex justify-between text-sm"><span>English or Arabic, + {formatPrice(commerce.nameEmbroidery)}</span><span className="tabular-nums">{sel.name.length}/{commerce.nameMaxLength}</span></label><input id="c-nm" dir="auto" autoComplete="off" className="field" maxLength={commerce.nameMaxLength} value={sel.name} aria-invalid={!!err.name} onFocus={() => setView("front")} onChange={(e) => set({ name: cleanName(e.target.value) }, "front")} /></Step>
         <Step id="patches" title="Patches (optional)"><PatchPicker value={sel.patches} year={sel.year ?? defaultYear} error={err.patches} onChange={(v) => set({ patches: v }, "front")} /></Step>
         <Step id="qty" title="Quantity" error={err.qty}><div className="flex flex-wrap items-center gap-4"><Qty value={sel.qty} label="Quantity" onChange={(n) => set({ qty: n })} /><Link href="/batch" className="link py-2 text-sm">Ordering for a group?</Link></div></Step>
