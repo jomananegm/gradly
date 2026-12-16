@@ -25,6 +25,8 @@ Tokens live in `src/app/globals.css`.
 
 Sentence case everywhere in the interface. Capitals belong to the embroidery.
 
+Arabic: Alexandria through `ar`, `ar-lg` and `ar-xl`. Egyptian slang, short, no forced jokes. Print artwork only: Shrikhand, Lalezar, Permanent Marker, Graduate.
+
 ## Logo
 The supplied logo, separated from its background without redrawing. Silver version on navy and photos, one-colour navy version on light. The emblem may stand alone in small spaces, as it does on the garments.
 

@@ -6,6 +6,9 @@ export const colors: Record<ColorId, { name: string; hex: string; hex2?: string;
   ivory: { name: "Ivory", hex: "#e9dcc3", thread: "navy" },
   charcoal: { name: "Charcoal", hex: "#3b3b3e", thread: "gold" },
   black: { name: "Black", hex: "#17161a", thread: "gold" },
+  sky: { name: "Sky Blue", hex: "#a9c1ea", thread: "navy" },
+  lilac: { name: "Lilac", hex: "#a99bc6", thread: "navy" },
+  grey: { name: "Grey Melange", hex: "#c9c9ce", thread: "navy" },
   "navy-ivory": { name: "Navy and Ivory", hex: "#17213b", hex2: "#e9dcc3", thread: "gold" },
   "burgundy-ivory": { name: "Burgundy and Ivory", hex: "#642B3B", hex2: "#e9dcc3", thread: "gold" },
 };
@@ -25,11 +28,18 @@ export const collections: { slug: CollectionSlug; name: string; line: string; bo
   { slug: "class-of-2027", name: "Class of 2027", line: "Your year, on your back.", body: "The launch collection for the class finishing in 2027: varsity jackets, sets and crests that carry the year.", image: "campaigns/class-2027", alt: "Student looking over her shoulder in a navy and ivory varsity jacket with Class of 2027 on the back" },
 ];
 
-export const designs: { id: DesignId; name: string; line: string }[] = [
-  { id: "crest", name: "Full crest", line: "Faculty, columns, major mark and year" },
-  { id: "year", name: "Class year", line: "The year large, inside a laurel" },
-  { id: "mark", name: "Major mark", line: "Your major's symbol and name" },
+export const designs: { id: DesignId; name: string; line: string; needsMajor?: boolean }[] = [
+  { id: "retro", name: "شريط التسعينات", line: "سنيور وكاسيتات وذكريات" },
+  { id: "episode", name: "الحلقة الأخيرة", line: "كلاكيت آخر مرة والله" },
+  { id: "pennants", name: "الرايات", line: "اسمك على علم" },
+  { id: "doodle", name: "شخبطة ديسك", line: "زي آخر صفحة في الكشكول" },
+  { id: "roll", name: "كشف الأسامي", line: "اسمك مكرر لحد ما يحفظوه" },
+  { id: "photo", name: "أنا وأنا صغير", line: "صورتك زمان بكاب التخرج" },
+  { id: "crest", name: "شعار الكلية", line: "كليتك وتخصصك ودفعتك", needsMajor: true },
+  { id: "year", name: "سنة الدفعة", line: "الرقم كبير والباقي تفاصيل", needsMajor: true },
+  { id: "mark", name: "رمز التخصص", line: "اللي فاهم فاهم", needsMajor: true },
 ];
+export const needsMajor = (d?: DesignId | null) => !!designs.find((x) => x.id === d)?.needsMajor;
 
 export const faculties: Faculty[] = [
   {

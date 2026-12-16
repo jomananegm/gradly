@@ -1,7 +1,7 @@
 import type { PreviewItem, Product, Size, SizeState } from "@/lib/types";
 
 /**
- * The whole catalogue. Change a price, name, colour or size here and every page,
+ * The whole catalogue. Change a name, colour or size here and every page,
  * the customizer, the order summary and the WhatsApp message follow.
  * Image paths point to public/images. See docs/ASSETS.md to replace them.
  */
@@ -10,7 +10,7 @@ const fleeceCare = ["Wash cold, inside out, with similar colours", "Do not tumbl
 
 export const products: Product[] = [
   {
-    slug: "faculty-hoodie", sku: "GRD-FH", name: "The Faculty Hoodie", type: "Oversized hoodies", category: "hoodies", price: 999, order: 1,
+    slug: "faculty-hoodie", sku: "GRD-FH", name: "The Faculty Hoodie", type: "Oversized hoodies", category: "hoodies", order: 1,
     short: "Oversized hoodie with a double sleeve stripe",
     description: "The one that started it. An oversized hoodie with a contrast stripe running from shoulder to cuff, a small emblem on the chest and an empty back waiting for your crest.",
     collections: ["faculty-editions", "class-of-2027"],
@@ -31,7 +31,7 @@ export const products: Product[] = [
     majors: [], pairs: ["campus-sweat-set", "faculty-varsity-jacket", "major-graphic-tee"], sizeChart: "tops",
   },
   {
-    slug: "capital-hoodie", sku: "GRD-CH", name: "The Capital Hoodie", type: "Oversized hoodies", category: "hoodies", price: 1149, order: 2,
+    slug: "capital-hoodie", sku: "GRD-CH", name: "The Capital Hoodie", type: "Oversized hoodies", category: "hoodies", order: 2,
     short: "Solid heavyweight look, emblem only",
     description: "No stripe, no noise. One deep colour, metal-tipped cords and the emblem in raised thread. The piece you wear until somebody asks to borrow it.",
     collections: ["faculty-editions", "gradly-essentials"],
@@ -46,13 +46,14 @@ export const products: Product[] = [
         { src: "details/cords", alt: "Metal cord tips engraved with the GRADLY emblem", kind: "detail" } ] },
       { id: "ivory", front: "products/hoodies/capital-ivory", back: "products/hoodies/back-ivory", gallery: [
         { src: "details/fabric", alt: "Soft folds of ivory fleece", kind: "detail" } ] },
+      ...(["black", "sky", "lilac", "grey"] as const).map((id) => ({ id, front: `products/hoodies/capital-${id}`, back: `products/hoodies/back-${id}`, gallery: [] })),
     ],
     sizes: unisex, fit: "Relaxed through the body with a full-length sleeve. True to size.",
     details: ["Raised thread emblem", "Metal-tipped drawcords", "Kangaroo pocket", "Woven label inside the collar"], care: fleeceCare,
     backKind: "hoodie", customizable: true, majors: [], pairs: ["finance-sederi", "campus-sweat-set", "faculty-varsity-jacket"], sizeChart: "tops",
   },
   {
-    slug: "finance-zip-hoodie", sku: "GRD-FZ", name: "Finance Zip Hoodie", type: "Zip hoodies", category: "hoodies", price: 1099, order: 5,
+    slug: "finance-zip-hoodie", sku: "GRD-FZ", name: "Finance Zip Hoodie", type: "Zip hoodies", category: "hoodies", order: 5,
     short: "Full zip, metal pull, Finance crest ready",
     description: "A full zip for people who move between the library, the trading simulation and the group photo. Layer it open over the tee or close it up for the 8 am.",
     collections: ["faculty-editions"],
@@ -69,7 +70,7 @@ export const products: Product[] = [
     backKind: "hoodie", customizable: true, majors: ["finance", "accounting", "economics"], pairs: ["major-graphic-tee", "finance-sederi", "campus-sweat-set"], sizeChart: "tops",
   },
   {
-    slug: "business-crewneck", sku: "GRD-BC", name: "Business Crewneck", type: "Crewnecks", category: "hoodies", price: 849, order: 6,
+    slug: "business-crewneck", sku: "GRD-BC", name: "Business Crewneck", type: "Crewnecks", category: "hoodies", order: 6,
     short: "Clean crewneck that layers over a shirt",
     description: "A crewneck that behaves. Wear it over a collar for the presentation and on its own for the rest of the week.",
     collections: ["faculty-editions", "gradly-essentials"],
@@ -83,7 +84,7 @@ export const products: Product[] = [
     backKind: "crew", customizable: true, majors: [], pairs: ["finance-sederi", "campus-sweat-set", "major-graphic-tee"], sizeChart: "tops",
   },
   {
-    slug: "faculty-varsity-jacket", sku: "GRD-VJ", name: "Faculty Varsity Jacket", type: "Varsity jackets", category: "varsity", price: 1699, order: 3,
+    slug: "faculty-varsity-jacket", sku: "GRD-VJ", name: "Faculty Varsity Jacket", type: "Varsity jackets", category: "varsity", order: 3,
     short: "Contrast sleeves, engraved snaps, your year",
     description: "The graduation photo jacket. Contrast sleeves, striped rib, engraved snaps and a back panel made for your crest and class year.",
     collections: ["faculty-editions", "class-of-2027"],
@@ -101,7 +102,7 @@ export const products: Product[] = [
     backKind: "varsity", customizable: true, majors: [], pairs: ["major-graphic-tee", "capital-hoodie", "campus-sweat-set"], sizeChart: "jackets",
   },
   {
-    slug: "finance-sederi", sku: "GRD-FS", name: "Finance Sederi", type: "Tailored sederi", category: "sets", price: 1299, order: 4,
+    slug: "finance-sederi", sku: "GRD-FS", name: "Finance Sederi", type: "Tailored sederi", category: "sets", order: 4,
     short: "Tailored sleeveless vest with engraved buttons",
     description: "A sharp sleeveless vest with engraved buttons and a burgundy lining. Over a shirt for the internship interview, on its own for the night after it.",
     collections: ["faculty-editions", "class-of-2027"],
@@ -119,7 +120,7 @@ export const products: Product[] = [
     majors: ["finance", "accounting", "management"], pairs: ["capital-hoodie", "major-graphic-tee", "faculty-varsity-jacket"], sizeChart: "sederi",
   },
   {
-    slug: "campus-sweat-set", sku: "GRD-CS", name: "Campus Sweat Set", type: "Campus sweat sets", category: "sets", price: 1899, order: 7,
+    slug: "campus-sweat-set", sku: "GRD-CS", name: "Campus Sweat Set", type: "Campus sweat sets", category: "sets", order: 7,
     short: "Hoodie and side-stripe joggers, matched",
     description: "Two pieces, zero thinking. A hoodie and joggers with a fine side stripe, matched in one colour so getting dressed takes a minute.",
     collections: ["gradly-essentials", "class-of-2027"],
@@ -135,7 +136,7 @@ export const products: Product[] = [
     backKind: "hoodie", customizable: true, majors: [], pairs: ["faculty-varsity-jacket", "major-graphic-tee", "business-crewneck"], sizeChart: "sets",
   },
   {
-    slug: "major-graphic-tee", sku: "GRD-MT", name: "Major Graphic Tee", type: "Graphic tees", category: "everyday", price: 499, order: 8,
+    slug: "major-graphic-tee", sku: "GRD-MT", name: "Major Graphic Tee", type: "Graphic tees", category: "everyday", order: 8,
     short: "Oversized tee with the GRADLY wordmark",
     description: "The everyday entry point. An oversized tee with the wordmark on the front and room on the back for your major.",
     collections: ["gradly-essentials"],

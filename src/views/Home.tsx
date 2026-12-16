@@ -1,35 +1,20 @@
 "use client";
-import { BatchTease } from "@/components/BatchTease";
-import { CampusWall } from "@/components/CampusWall";
 import { FacultyWave } from "@/components/FacultyWave";
-import { FitCheck } from "@/components/FitCheck";
-import { GradlyId } from "@/components/GradlyId";
 import { HeroShow } from "@/components/HeroShow";
-import { Journey } from "@/components/Journey";
-import { LookBuilder } from "@/components/LookBuilder";
-import { MajorStudio } from "@/components/MajorStudio";
-import { NameTry } from "@/components/NameTry";
-import { Newsletter } from "@/components/Newsletter";
-import { OrbitDrop } from "@/components/OrbitDrop";
-import { PatchPit } from "@/components/PatchPit";
-import { looks } from "@/data/looks";
+import { IdeaBox } from "@/components/IdeaBox";
+import { later } from "@/components/Later";
+
+const StudioTease = later(() => import("@/components/StudioTease").then((m) => ({ default: m.StudioTease })), "92svh");
+const OrbitDrop = later(() => import("@/components/OrbitDrop").then((m) => ({ default: m.OrbitDrop })), "100svh");
+const FitCheck = later(() => import("@/components/FitCheck").then((m) => ({ default: m.FitCheck })), "620px");
+const Journey = later(() => import("@/components/Journey").then((m) => ({ default: m.Journey })), "90svh");
+const CampusWall = later(() => import("@/components/CampusWall").then((m) => ({ default: m.CampusWall })), "96svh");
+const GradlyId = later(() => import("@/components/GradlyId").then((m) => ({ default: m.GradlyId })), "760px");
+const Look = later(() => import("@/components/LookSection").then((m) => ({ default: m.LookSection })), "800px");
+const BatchTease = later(() => import("@/components/BatchTease").then((m) => ({ default: m.BatchTease })), "110svh");
+const PatchPit = later(() => import("@/components/PatchPit").then((m) => ({ default: m.PatchPit })), "700px");
+const Join = later(() => import("@/components/Join").then((m) => ({ default: m.Join })), "300px");
 
 export function HomeView() {
-  return (
-    <>
-      <HeroShow />
-      <FacultyWave />
-      <OrbitDrop />
-      <FitCheck />
-      <MajorStudio />
-      <Journey />
-      <NameTry />
-      <CampusWall />
-      <GradlyId />
-      <section className="pt-[clamp(3.5rem,7vw,6rem)]"><h2 className="display-lg gutter mb-8">Complete your look</h2><LookBuilder look={looks[0]} imageClass="object-cover object-[50%_12%]" /></section>
-      <BatchTease />
-      <PatchPit />
-      <section className="bg-ivory"><div className="gutter grid gap-7 py-16 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:py-24"><div><h2 className="display-lg max-w-[14ch]">Know when the drop opens</h2><p className="mt-4 max-w-[48ch]">We message once when Business opens for orders, and once when your faculty does.</p></div><Newsletter /></div></section>
-    </>
-  );
+  return <><HeroShow /><StudioTease /><section aria-labelledby="idea-h"><IdeaBox /></section><FacultyWave /><OrbitDrop /><FitCheck /><Journey /><CampusWall /><GradlyId /><Look /><BatchTease /><PatchPit /><Join /></>;
 }

@@ -3,19 +3,21 @@
 ## Tested on this version
 Automated in Chrome at 1440 x 900 and 390 x 844, with touch on the small size:
 
-- [x] Student: faculty, major, customizer with major carried over, missing-size error, Arabic name, patch, price change, cart, quantity, WhatsApp message, reload
+- [x] Student: faculty, major, customizer with major carried over, missing-size error, Arabic name, patch, cart, quantity, WhatsApp message, reload
 - [x] Batch leader: missing details error, size split adds up, WhatsApp inquiry
 - [x] Explorer: lookbook, product, missing-size error, crest by major, second item in the cart
 - [x] Filters, mobile menu, Escape closes panels
 - [x] 46 pages at 1280 and 360 px: no sideways scroll, one main heading, image descriptions present, no dead internal links
-- [x] 13 unit tests: prices, validation, WhatsApp encoding with Arabic and symbols, cart recovery, catalogue links
+- [x] Idea: like a design, upload two pictures, write, send to the right chat, pictures step. Hoodie studio: name, own photo, sleeve text, send
+- [x] 13 unit tests: no prices anywhere, validation, ideas, WhatsApp encoding with Arabic and symbols, cart recovery, catalogue links
 - [x] Reduced-motion mode loads every page, the pause button holds the opening still, and the opening shows a still image without WebGL
 - [x] 3D scenes filmed frame by frame at phone and desktop sizes, with software rendering
 
 Not tested: 3D frame rate on real phones (the test machine has no graphics card), a real iPhone or Android phone, Safari, Firefox, a screen reader, and sending to the real WhatsApp number.
 
 ## Before launch
-- [ ] Final prices, then `priceStatus: "live"`
+- [ ] Turn on automatic picture links (`docs/UPLOADS.md`)
+- [ ] Swap inspiration photos that show other schools' names, and confirm you may use the rest
 - [ ] Product photos and the rest of `ASSETS.md`
 - [ ] Real garment measurements in `src/data/content.ts`
 - [ ] Fabric composition, weight and care confirmed against samples

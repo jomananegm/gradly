@@ -6,7 +6,6 @@ import { getProduct } from "@/data/products";
 import { colors, sizes } from "@/data/taxonomy";
 import type { Look } from "@/data/looks";
 import { cart, drawer } from "@/lib/cart";
-import { formatPrice, isDemo } from "@/lib/pricing";
 import { track } from "@/lib/analytics";
 import type { Size } from "@/lib/types";
 import { tossCaps } from "./CapToss";
@@ -19,13 +18,12 @@ export function LookBuilder({ look, imageClass = "object-cover" }: { look: Look;
   const [hot, setHot] = useState<string | null>(null);
   const [tried, setTried] = useState(false);
   const chosen = look.spots.filter((s) => !skip[s.slug]);
-  const total = chosen.reduce((t, s) => t + getProduct(s.slug)!.price, 0);
   const missing = chosen.filter((s) => !pick[s.slug]);
   const add = () => {
     setTried(true);
     if (!chosen.length || missing.length) return;
     chosen.forEach((s) => cart.add({ slug: s.slug, color: s.color, size: pick[s.slug] as Size, qty: 1, faculty: "business", major: null, year: null, design: null, name: "", patches: [] }));
-    track("add_to_cart", { look: look.id, value: total }); tossCaps(0.5, 1); drawer.set(true); setTried(false);
+    track("add_to_cart", { look: look.id }); tossCaps(0.5, 1); drawer.set(true); setTried(false);
   };
   return (
     <div className="grid lg:grid-cols-[1.15fr_1fr]">
@@ -44,7 +42,7 @@ export function LookBuilder({ look, imageClass = "object-cover" }: { look: Look;
             return (
               <li key={s.slug} id={`look-${look.id}-${s.slug}`} className={`grid grid-cols-[5.2rem_1fr] gap-4 border-b border-silver py-4 transition-colors duration-300 ${hot === s.slug ? "bg-white" : ""} ${off ? "opacity-55" : ""}`}>
                 <Link href={`/product/${p.slug}?color=${s.color}`} className="aspect-[4/5] bg-tile"><Img src={c.front} alt={p.name} sizes="90px" className="h-full w-full object-contain p-1" /></Link>
-                <div><div className="flex justify-between gap-3"><h3 className="heading"><Link href={`/product/${p.slug}?color=${s.color}`} className="underline-offset-4 hover:underline">{p.name}</Link></h3><span className="tabular-nums">{formatPrice(p.price)}</span></div>
+                <div><div className="flex justify-between gap-3"><h3 className="heading"><Link href={`/product/${p.slug}?color=${s.color}`} className="underline-offset-4 hover:underline">{p.name}</Link></h3></div>
                   <p className="text-sm text-navy/75">{colors[s.color].name}</p>
                   <div className="mt-2 flex items-center gap-4"><label className="sr-only" htmlFor={`sz-${look.id}-${s.slug}`}>Size for {p.name}</label>
                     <select id={`sz-${look.id}-${s.slug}`} disabled={off} value={pick[s.slug] ?? ""} aria-invalid={tried && !off && !pick[s.slug]} onChange={(e) => setPick({ ...pick, [s.slug]: e.target.value as Size })} className="field !min-h-11 !w-32 !py-1.5"><option value="">Size</option>{sizes.filter((z) => p.sizes[z] && p.sizes[z] !== "off").map((z) => <option key={z}>{z}</option>)}</select>
@@ -54,7 +52,7 @@ export function LookBuilder({ look, imageClass = "object-cover" }: { look: Look;
           })}
         </ul>
         {tried && missing.length > 0 && <p className="err mt-3" role="alert">Choose a size for {missing.map((m) => getProduct(m.slug)!.name).join(" and ")}.</p>}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4"><p className="heading text-lg tabular-nums">{formatPrice(total)}{isDemo && <span className="ms-2 font-sans text-sm font-normal">demo price</span>}</p><button type="button" onClick={add} disabled={!chosen.length} className="btn btn-navy">Add {chosen.length > 1 ? "the look" : "to order"}</button></div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4"><button type="button" onClick={add} disabled={!chosen.length} className="btn btn-navy">Add {chosen.length > 1 ? "the look" : "to order"}</button></div>
       </div>
     </div>
   );

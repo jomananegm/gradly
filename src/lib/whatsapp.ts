@@ -1,38 +1,38 @@
 import { patches, site } from "@/data/config";
 import { getProduct } from "@/data/products";
 import { colors, designs, getFaculty, getMajor } from "@/data/taxonomy";
-import { formatPrice, isDemo, skuFor, totals, unitPrice } from "./pricing";
+import { skuFor } from "./sku";
 import type { CartItem, Size } from "./types";
 
 export const waLink = (message?: string) =>
   `https://wa.me/${site.whatsapp.international}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 
-const status = isDemo ? "demo price, to be confirmed" : "listed price";
-const PENDING = "This is an order request. It is pending until GRADLY confirms price, availability and delivery here.";
+const PENDING = "This is an order request. It is pending until GRADLY confirms the price, availability and delivery here.";
 
 export function describeItem(i: CartItem): [string, string][] {
   const f = getFaculty(i.faculty), m = getMajor(i.faculty, i.major);
   const rows: [string, string][] = [
     ["Colour", colors[i.color].name], ["Size", i.size],
-    ["Faculty", f?.name ?? "Not chosen"], ["Major", m?.name ?? "Not chosen"],
-    ["Back design", designs.find((d) => d.id === i.design)?.name ?? "None"],
+    ...(f && m ? [["Faculty", f.name], ["Major", m.name]] as [string, string][] : f ? [["Faculty", f.name]] as [string, string][] : []),
+    ["Back design", i.design ? `${designs.find((d) => d.id === i.design)?.name} (${i.design})` : "None"],
     ["Graduation year", i.year ?? "Not chosen"],
     ["Name on garment", i.name.trim() || "None"],
+    ...(i.phrase?.trim() ? [["Line on the back", i.phrase.trim()] as [string, string]] : []),
+    ...(i.sleeve?.trim() ? [["Sleeve text", i.sleeve.trim()] as [string, string]] : []),
+    ...(i.school?.trim() ? [["School or university", i.school.trim()] as [string, string]] : []),
     ["Patches", i.patches.map((p) => patches.find((x) => x.id === p)?.label).filter(Boolean).join(", ") || "None"],
   ];
   return rows;
 }
 
 export function orderMessage(items: CartItem[]): string {
-  const t = totals(items);
   const lines = [`Hi GRADLY, I would like to request ${items.length === 1 ? "this piece" : "these pieces"}:`, ""];
   items.forEach((i, n) => {
     lines.push(`*${n + 1}. ${getProduct(i.slug)?.name}*`, `SKU: ${skuFor(i.slug, i.color, i.size)}`);
     for (const [k, v] of describeItem(i)) lines.push(`${k}: ${v}`);
-    lines.push(`Quantity: ${i.qty}`, `Price: ${formatPrice(unitPrice(i))} each (${status})`, "");
+    lines.push(`Quantity: ${i.qty}`, "");
   });
-  lines.push(`Subtotal: ${formatPrice(t.subtotal)} (${status})`);
-  lines.push(`Shipping: ${t.shipping === null ? "to be confirmed" : formatPrice(t.shipping)}`, "", PENDING);
+  lines.push(PENDING);
   return lines.join("\n");
 }
 
@@ -51,4 +51,11 @@ export function batchMessage(b: BatchInquiry): string {
     `Individual names: ${b.names ? "Yes" : "No"}`, ...(b.notes.trim() ? [`Notes: ${b.notes.trim()}`] : []), "",
     "This is an inquiry. Please send a quote and a timeline.",
   ].join("\n");
+}
+
+export interface Idea { name: string; school: string; year: string; piece: string; colors: string[]; vibes: string[]; liked: string[]; text: string; qty: string; photos: number; links?: string[] }
+export function ideaMessage(i: Idea): string {
+  const row = (k: string, v: string) => (v.trim() ? [`${k}: ${v.trim()}`] : []);
+  return ["أهلاً GRADLY، عندي فكرة وعايز أنفذها", "", ...row("الاسم", i.name), ...row("المدرسة أو الكلية", i.school), ...row("الدفعة", i.year), ...row("القطعة", i.piece), ...row("العدد", i.qty), ...row("الألوان", i.colors.join("، ")), ...row("المود", i.vibes.join("، ")), ...row("عجبني من عندكم", i.liked.join("، ")), ...row("الفكرة", i.text),
+    ...(i.links?.length ? ["", "الصور:", ...i.links] : i.photos ? ["", `معايا ${i.photos === 1 ? "صورة" : i.photos === 2 ? "صورتين" : i.photos + " صور"} هبعتها هنا في الشات.`] : []), "", "مستني ردكم على السعر والتفاصيل."].join("\n");
 }

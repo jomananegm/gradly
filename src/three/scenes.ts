@@ -6,6 +6,7 @@ import { motionPrefs } from "@/lib/motion";
 import { frontSpots } from "@/lib/placement";
 import { drawCrest, drawName, drawPatch, fontsReady } from "./embroidery";
 import { emblem, orbitRing, star } from "./emblem";
+import { drawPrint, isPrint, printFonts } from "./prints";
 import { crestRect, loadCrowd, loadGarment, type Garment3D } from "./garment";
 import { clamp, ease, lerp, span, type Scene3D, type Stage } from "./stage";
 
@@ -70,7 +71,7 @@ export async function heroScene(st: Stage, on: { act(i: number): void; ready(): 
 export async function orbitScene(st: Stage, list: Product[], on: { front(i: number): void }): Promise<{ scene: Scene3D; api: { go(i: number): void } }> {
   await fontsReady(); const n = list.length, step = TAU / n, ring = new THREE.Group(); st.scene.add(ring);
   const items: Garment3D[] = []; let gone = false;
-  const add = async (k: number) => { const p = list[k], c = p.colors[0], g = await loadGarment(c.front); if (gone) return; const m = getFaculty("business")!.majors[k % 7]; g.setCrest(drawCrest({ design: "crest", faculty: "Business", major: m.name, mark: m.mark, year: "2027", thread: colors[c.id].thread }, 400), crestRect(g.key)); g.rim.set("#59658a"); items[k] = g; ring.add(g.group); };
+  const add = async (k: number) => { const p = list[k], c = p.colors[0], g = await loadGarment(c.front, 2, st.small ? 480 : 900); if (gone) return; const m = getFaculty("business")!.majors[k % 7]; g.setCrest(drawCrest({ design: "crest", faculty: "Business", major: m.name, mark: m.mark, year: "2027", thread: colors[c.id].thread }, 400), crestRect(g.key)); g.rim.set("#59658a"); items[k] = g; ring.add(g.group); };
   await add(0); void (async () => { for (const k of [1, n - 1, 2, n - 2, 3, n - 3, 4]) if (!items[k]) await add(k).catch(() => {}); })();
   const env = st.env(), hoop = orbitRing(env, 1.7), hoop2 = orbitRing(env, 1.86); hoop.ring.rotation.x = hoop2.ring.rotation.x = Math.PI / 2; ring.add(hoop.group, hoop2.group); hoop.group.position.y = hoop2.group.position.y = -0.62;
   const logo = emblem(env); ring.add(logo); let cur = 0, from = 0, to = 0, t = 0, R = 1.75, drag = 0; on.front(0);
@@ -116,27 +117,40 @@ export async function crowdScene(st: Stage, max = 150): Promise<{ scene: Scene3D
   };
 }
 
+export interface ViewerApi { show(p: Product, s: Selection, view: "spin" | "front" | "back", photo?: CanvasImageSource | null): void; snap(): HTMLCanvasElement[] }
 /** One piece to inspect. Turns by itself, follows the hand when dragged, and shows live embroidery. */
-export async function viewerScene(st: Stage): Promise<{ scene: Scene3D; api: { show(p: Product, s: Selection, view: "spin" | "front" | "back"): void } }> {
+export async function viewerScene(st: Stage): Promise<{ scene: Scene3D; api: ViewerApi }> {
   await fontsReady(); let g: Garment3D | null = null, wanted = "", yaw = -0.4, sx = 1, stitchAt = -9, clockNow = 0, mode: "spin" | "front" | "back" = "spin", last = 0, drop = 0, sig = "", swap = 0; let gone = false;
   const hold = new THREE.Group(); st.scene.add(hold); const env = st.env(), ring = orbitRing(env, 0.86); ring.group.rotation.set(0.26, 0, -0.2); hold.add(ring.group); ring.group.position.y = -0.1;
   const dress = (p: Product, s: Selection) => {
-    if (!g) return; const tone = colors[s.color ?? p.colors[0].id].thread, f = getFaculty(s.faculty), m = getMajor(s.faculty, s.major), y = s.year ?? "2027"; const a = [s.design, f?.slug, m?.slug, y, g.key].join();
-    if (a !== sig) { sig = a; const has = s.design && f && m; g.setCrest(has ? drawCrest({ design: s.design!, faculty: f.name, major: m.name, mark: m.mark, year: y, thread: tone }, st.small ? 480 : 720) : null, crestRect(g.key)); stitchAt = clockNow + 0.25; }
-    const c = document.createElement("canvas"); c.width = 900; c.height = 1080; const x = c.getContext("2d")!, sp = frontSpots(p); if (s.name.trim()) drawName(x, s.name.trim(), sp.name.x * 9, sp.name.y * 10.8, sp.name.w * 9, tone); s.patches.forEach((id, i) => { const q = sp.patches[i]; if (q) drawPatch(x, id, y, q.x * 9, q.y * 10.8, q.w * 9, q.r); }); g.setFront(c);
+    if (!g) return; const tone = colors[s.color ?? p.colors[0].id].thread, f = getFaculty(s.faculty), m = getMajor(s.faculty, s.major), y = s.year ?? "2027"; const print = isPrint(s.design), same = [s.design, g.key].join(), a = (print ? [same, y, s.name.trim(), s.phrase, s.school, pic ? picN : 0] : [same, f?.slug, m?.slug, y]).join("|");
+    if (a !== sig) {
+      const typing = print && sig.startsWith(same + "|"); sig = a; const cv = print ? drawPrint({ design: s.design!, name: s.name, year: y, phrase: s.phrase ?? "", school: s.school ?? "", dark: tone === "gold", photo: pic }, st.small ? 560 : 760) : s.design && f && m ? drawCrest({ design: s.design, faculty: f.name, major: m.name, mark: m.mark, year: y, thread: tone }, st.small ? 480 : 720) : null;
+      g.setCrest(cv, crestRect(g.key, print)); if (!typing) stitchAt = clockNow + 0.15;
+    }
+    const c = document.createElement("canvas"); c.width = 900; c.height = 1080; const x = c.getContext("2d")!, sp = frontSpots(p); if (s.name.trim()) drawName(x, s.name.trim(), sp.name.x * 9, sp.name.y * 10.8, sp.name.w * 9, tone); s.patches.forEach((id, i) => { const q = sp.patches[i]; if (q) drawPatch(x, id, y, q.x * 9, q.y * 10.8, q.w * 9, q.r); });
+    if (s.sleeve?.trim()) { const q = sp.patches[0]; x.save(); x.translate((sp.mirror - q.x) * 9, q.y * 10.8 + 20); x.rotate((-(q.r ?? 0) * Math.PI) / 180); drawName(x, s.sleeve.trim(), 0, 0, q.w * 11, tone); x.restore(); } g.setFront(c);
   };
-  let now: [Product, Selection] | null = null;
+  let now: [Product, Selection] | null = null, pic: CanvasImageSource | null = null, picN = 0, fonts = false;
   return {
-    api: { show(p, s, v) {
+    api: { show(p, s, v, photo) {
+      if (photo !== undefined && photo !== pic) { pic = photo; picN++; }
+      if (!fonts && (isPrint(s.design) || s.sleeve)) { fonts = true; void printFonts().then(() => { sig = ""; if (now && !gone) dress(...now); }); }
       now = [p, s]; mode = v; const c = p.colors.find((k) => k.id === s.color) ?? p.colors[0];
       if (wanted !== c.front) { wanted = c.front; void loadGarment(c.front).then((n) => { if (gone || wanted !== c.front) return; if (g) hold.remove(g.group); g = n; n.rim.set(colors[c.id].thread === "navy" ? "#7d7461" : "#525d80"); sig = ""; hold.add(n.group); swap = 0; dress(...now!); }).catch(() => {}); } else dress(p, s);
+    },
+    /** Still pictures of the back and the front, for sending. */
+    snap() {
+      if (!g) return []; const keep = [g.group.rotation.x, g.group.rotation.y, g.twist, g.stitch] as const; ring.group.visible = false;
+      const shots = [Math.PI, 0].map((r) => { g!.group.rotation.set(0, r, 0); g!.twist = 0; g!.stitch = 1; g!.tick(0); st.renderer.render(st.scene, st.camera); const c = document.createElement("canvas"), w = st.renderer.domElement; c.width = w.width; c.height = w.height; c.getContext("2d")!.drawImage(w, 0, 0); return c; });
+      g.group.rotation.set(keep[0], keep[1], 0); g.twist = keep[2]; g.stitch = keep[3]; ring.group.visible = true; return shots;
     } },
     scene: {
       resize(w, h) { const a = w / h; sx = Math.min(1, a * 1.12); st.camera.position.set(0, 0.05, 2.95); st.camera.lookAt(0, 0, 0); },
       update(dt, clock) {
         clockNow = clock; swap = Math.min(1, swap + (dt ? dt * 1.7 : 1)); drop = st.drag.dx; st.drag.dx *= st.drag.active ? 0 : 0.92; yaw += drop;
         const idle = !st.drag.active && clock - st.drag.last > 1.6; if (idle) { if (mode === "spin") yaw += dt * (0.55 + 2.6 * Math.pow(Math.sin(yaw), 2)); else { const goal = (mode === "back" ? Math.PI : 0) + Math.sin(clock * 0.9) * 0.28; const d = Math.atan2(Math.sin(goal - yaw), Math.cos(goal - yaw)); yaw += dt ? d * Math.min(1, dt * 5) : d; } }
-        if (g) { const turn = yaw + (1 - ease.out(swap)) * -5; g.group.rotation.set(st.pointer.y * 0.08, turn, 0); g.group.scale.setScalar(lerp(0.7, 1.08, ease.back(swap))); g.twist = clamp(g.twist * 0.88 + (turn - last) * 0.7, -0.5, 0.5) * (dt ? 1 : 0); last = turn; g.stitch = dt ? span(clock, stitchAt, stitchAt + 1.1) : 1; g.group.position.y = Math.sin(clock * 1.4) * 0.012; g.tick(clock); }
+        if (g) { const turn = yaw + (1 - ease.out(swap)) * -5; g.group.rotation.set(st.pointer.y * 0.08, turn, 0); g.group.scale.setScalar(lerp(0.7, 1.08, ease.back(swap))); g.twist = clamp(g.twist * 0.88 + (turn - last) * 0.7, -0.5, 0.5) * (dt ? 1 : 0); last = turn; g.stitch = dt ? span(clock, stitchAt, stitchAt + 0.8) : 1; g.group.position.y = Math.sin(clock * 1.4) * 0.012; g.tick(clock); }
         ring.ring.rotation.z = clock * 1.3; hold.scale.setScalar(sx);
       }, dispose() { gone = true; },
     },

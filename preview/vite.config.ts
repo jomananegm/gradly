@@ -7,7 +7,7 @@ const r = (p: string) => path.resolve(__dirname, p);
 export default defineConfig({
   root: __dirname, base: "./", publicDir: r("public"),
   plugins: [react(), tailwind()],
-  define: { "process.env.NEXT_PUBLIC_ASSET_BASE": JSON.stringify("."), "process.env.NEXT_PUBLIC_SITE_URL": '""', "process.env.NEXT_PUBLIC_GA4_ID": '""', "process.env.NEXT_PUBLIC_META_PIXEL_ID": '""', "process.env.NEXT_PUBLIC_NEWSLETTER_ENDPOINT": '""' },
+  define: { "process.env.NEXT_PUBLIC_ASSET_BASE": JSON.stringify("."), "process.env.NEXT_PUBLIC_SITE_URL": '""', "process.env.NEXT_PUBLIC_GA4_ID": '""', "process.env.NEXT_PUBLIC_META_PIXEL_ID": '""', "process.env.NEXT_PUBLIC_NEWSLETTER_ENDPOINT": '""', "process.env.NEXT_PUBLIC_UPLOADS": '""', "process.env.NODE_ENV": '"production"' },
   resolve: { alias: { "@/lib/assets": r("shims/assets.ts"), "@": r("../src"), "next/link": r("shims/link.tsx"), "next/navigation": r("shims/navigation.ts") } },
-  build: { outDir: "dist", emptyOutDir: true, assetsInlineLimit: 0, chunkSizeWarningLimit: 1200, rollupOptions: { output: { codeSplitting: false, entryFileNames: "assets/app.js", assetFileNames: "assets/[name][extname]" } } },
+  build: { outDir: "dist", emptyOutDir: true, assetsInlineLimit: 0, modulePreload: false, chunkSizeWarningLimit: 1200, rollupOptions: { output: { entryFileNames: "assets/app.js", chunkFileNames: "assets/c-[name].js", assetFileNames: "assets/[name][extname]" } } },
 });

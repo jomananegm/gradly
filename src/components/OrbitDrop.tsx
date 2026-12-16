@@ -3,7 +3,6 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useRef, useState } from "react";
 import { products } from "@/data/products";
-import { formatPrice, isDemo } from "@/lib/pricing";
 import { Img } from "./Img";
 import { Scene } from "./Scene";
 /** The first drop, travelling around the logo like the orbit in it. */
@@ -14,13 +13,13 @@ export function OrbitDrop() {
   const p = list[i];
   return (
     <section className="relative overflow-hidden bg-navy text-ivory" aria-labelledby="drop-h">
-      <div className="gutter relative z-10 flex items-end justify-between gap-4 pt-14 lg:pt-20"><h2 id="drop-h" className="display-lg">New drop</h2><Link href="/shop" className="link heading py-2">Shop all</Link></div>
+      <div className="gutter relative z-10 flex items-end justify-between gap-4 pt-14 lg:pt-20"><h2 id="drop-h" className="display-lg">New drop <span dir="rtl" className="ar mt-2 block text-lg font-bold lg:text-2xl">اللي هيتخانقوا عليه في الجروب</span></h2><Link href="/shop" className="link heading py-2">Shop all</Link></div>
       <div className="relative">
         <Scene<{ go(i: number): void }> draggable label="Eight GRADLY pieces moving around the emblem on an orbit" className="h-[58svh] min-h-[380px] lg:h-[70svh]" onApi={(a) => { api.current = a; }} build={(m, st) => m.orbitScene(st, list, { front: setI })}
           fallback={<div className="grid h-full place-items-center"><Img src={p.colors[0].front} alt={p.name} sizes="50vh" className="h-[80%] w-auto object-contain" /></div>} />
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div key={p.slug} className="gutter relative z-10 grid items-end gap-4 pb-6 sm:grid-cols-[1fr_auto]" initial={{ y: 36, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -24, opacity: 0 }} transition={{ duration: 0.28 }}>
-            <div><p className="font-display text-[clamp(2.2rem,6vw,5.4rem)] font-medium leading-[.92] tracking-[-.03em]">{p.name}</p><p className="mt-2">{formatPrice(p.price)}{isDemo && " demo price"}</p></div>
+            <div><p className="font-display text-[clamp(2.2rem,6vw,5.4rem)] font-medium leading-[.92] tracking-[-.03em]">{p.name}</p><p className="mt-2">{p.short}</p></div>
             <Link href={`/product/${p.slug}`} className="btn btn-ivory">Open {p.name.replace(/^The /, "")}</Link>
           </motion.div>
         </AnimatePresence>

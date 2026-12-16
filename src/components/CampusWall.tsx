@@ -33,7 +33,7 @@ export function CampusWall() {
         </div>
       </div>
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_20%_100%,rgba(10,17,34,.92)_0%,rgba(10,17,34,.35)_45%,transparent_70%)]" />
-      <div className="gutter pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 pb-9 lg:pb-14"><div><h2 id="wall-h" className="display-xl max-w-[8ch]">Campus, in motion</h2><p className="mt-3 max-w-[38ch]">Concept photos and films. Tap any of them to open the piece.</p></div><Link href="/lookbook" className="btn btn-ivory pointer-events-auto">Open the lookbook</Link></div>
+      <div className="gutter pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 pb-9 lg:pb-14"><div><h2 id="wall-h" className="display-xl max-w-[8ch]">Campus, in motion</h2><p dir="rtl" className="ar mt-3 max-w-[38ch]">صور تجريبية للكولكشن. عجبتك قطعة؟ دوس عليها وهي بتجري.</p></div><Link href="/lookbook" className="btn btn-ivory pointer-events-auto">Open the lookbook</Link></div>
     </section>
   );
 }

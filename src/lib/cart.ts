@@ -16,7 +16,7 @@ let loaded = false;
 const listeners = new Set<() => void>();
 
 export const itemKey = (s: Selection) =>
-  [s.slug, s.color, s.size, s.faculty, s.major, s.design, s.year, s.name.trim(), [...s.patches].sort().join("+")].join("|");
+  [s.slug, s.color, s.size, s.faculty, s.major, s.design, s.year, s.name.trim(), s.phrase?.trim(), s.sleeve?.trim(), s.school?.trim(), [...s.patches].sort().join("+")].join("|");
 
 /** Drops anything that no longer matches the catalogue, so an old saved cart never breaks the page. */
 export function sanitize(raw: unknown): CartItem[] {

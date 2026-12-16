@@ -10,7 +10,6 @@ import { Garment } from "@/components/Garment";
 import { Garment3D } from "@/components/Garment3D";
 import { Img } from "@/components/Img";
 import { PatchPicker } from "@/components/PatchPicker";
-import { Price } from "@/components/Price";
 import { ProductCard } from "@/components/ProductCard";
 import { Rail } from "@/components/Rail";
 import { SizePicker } from "@/components/SizePicker";
@@ -22,7 +21,7 @@ import { films } from "@/data/looks";
 import { getColor, getProduct } from "@/data/products";
 import { colors, faculties, getCategory } from "@/data/taxonomy";
 import { cart, drawer } from "@/lib/cart";
-import { formatPrice, isDemo, priceLines, skuFor, unitPrice } from "@/lib/pricing";
+import { skuFor } from "@/lib/sku";
 import { readMajor, saveMajor } from "@/lib/prefs";
 import { track } from "@/lib/analytics";
 import { cleanName, isValid, validate, type Errors } from "@/lib/validation";
@@ -81,9 +80,8 @@ export function ProductView({ slug }: { slug: string }) {
   useEffect(() => { const m = readMajor(); if (m && m[0] === fac.slug) setSel((s) => ({ ...s, major: fac.majors.some((x) => x.slug === m[1]) ? m[1] : s.major })); track("view_item", { item: slug }); }, [slug, fac]);
   useEffect(() => { const io = new IntersectionObserver(([e]) => setBar(!e.isIntersecting)); if (buy.current) io.observe(buy.current); return () => io.disconnect(); }, []);
   const ready: Selection = sel.major ? sel : { ...sel, design: null };
-  const total = unitPrice(sel) * sel.qty;
   const check = () => { const e = validate(ready, "product"); setErr(e); if (e.size) document.getElementById("size")?.scrollIntoView({ block: "center", behavior: "smooth" }); return isValid(e); };
-  const add = () => { if (!check()) return; cart.add(ready); track("add_to_cart", { item: slug, value: total, currency: commerce.currency }); tossCaps(0.5, 1); drawer.set(true); };
+  const add = () => { if (!check()) return; cart.add(ready); track("add_to_cart", { item: slug }); tossCaps(0.5, 1); drawer.set(true); };
   const wa = sel.size ? waLink(orderMessage([{ ...ready, key: "", color: sel.color!, size: sel.size } as CartItem])) : undefined;
   const film = films.find((f) => f.products.includes(slug));
   const related = p.pairs.map((s) => getProduct(s)!);
@@ -95,7 +93,6 @@ export function ProductView({ slug }: { slug: string }) {
         <div className="gutter pt-6 lg:px-0 lg:pt-2">
           <nav aria-label="Breadcrumb" className="text-sm text-navy/75"><Link href="/shop" className="link inline-block py-1">Shop</Link> <span aria-hidden>/</span> <Link href={`/shop/${cat.slug}`} className="link inline-block py-1">{cat.name}</Link></nav>
           <h1 className="display-md mt-2">{p.name}</h1>
-          <Price amount={p.price} className="heading mt-2 block text-xl" />
           <p className="mt-4 max-w-[54ch] text-navy/85">{p.description}</p>
 
           <div className="mt-6"><p className="heading">Colour: <span className="font-sans font-normal">{colors[sel.color!].name}</span></p><div className="-ms-1 mt-1"><Swatches name="Colour" options={p.colors.map((c) => c.id)} value={sel.color} onChange={(c) => set({ color: c })} /></div></div>
@@ -107,16 +104,15 @@ export function ProductView({ slug }: { slug: string }) {
               <div><label htmlFor="p-major" className="mb-1 block text-sm">Major for the back crest</label><select id="p-major" className="field" value={sel.major ?? ""} onChange={(e) => { const m = e.target.value || null; set({ major: m }); if (m) saveMajor(fac.slug, m); }}><option value="">No crest, keep the back plain</option>{fac.majors.map((m) => <option key={m.slug} value={m.slug}>{m.name}</option>)}</select></div>
               <div><label htmlFor="p-year" className="mb-1 block text-sm">Class of</label><select id="p-year" className="field" value={sel.year ?? ""} onChange={(e) => set({ year: e.target.value })}>{years.map((y) => <option key={y}>{y}</option>)}</select></div>
             </div>
-            <div className="mt-3"><label htmlFor="p-name" className="mb-1 flex justify-between text-sm"><span>Name (optional, + {formatPrice(commerce.nameEmbroidery)})</span><span className="tabular-nums">{sel.name.length}/{commerce.nameMaxLength}</span></label><input id="p-name" dir="auto" autoComplete="off" className="field" maxLength={commerce.nameMaxLength} value={sel.name} aria-invalid={!!err.name} onChange={(e) => set({ name: cleanName(e.target.value) })} />{err.name && <p className="err mt-1" role="alert">{err.name}</p>}</div>
+            <div className="mt-3"><label htmlFor="p-name" className="mb-1 flex justify-between text-sm"><span>Name (optional)</span><span className="tabular-nums">{sel.name.length}/{commerce.nameMaxLength}</span></label><input id="p-name" dir="auto" autoComplete="off" className="field" maxLength={commerce.nameMaxLength} value={sel.name} aria-invalid={!!err.name} onChange={(e) => set({ name: cleanName(e.target.value) })} />{err.name && <p className="err mt-1" role="alert">{err.name}</p>}</div>
             <details className="group mt-3"><summary className="flex min-h-11 list-none items-center justify-between text-sm [&::-webkit-details-marker]:hidden">Patches (optional){sel.patches.length > 0 && `, ${sel.patches.length} chosen`}<ChevronDown size={18} className="transition-transform group-open:rotate-180" /></summary><div className="pt-1"><PatchPicker value={sel.patches} year={sel.year ?? defaultYear} onChange={(v) => set({ patches: v })} /></div></details>
             <Link href={`/customize?product=${slug}&color=${sel.color}${sel.major ? `&major=${sel.major}` : ""}`} className="link mt-2 inline-block py-2 text-sm">Open the full customizer</Link>
           </div>
 
           <div ref={buy} className="pt-5">
-            {priceLines(sel).length > 1 && <ul className="mb-3 space-y-0.5 text-sm">{priceLines(sel).map((l) => <li key={l.label} className="flex justify-between"><span>{l.label}</span><span className="tabular-nums">{formatPrice(l.amount)}</span></li>)}</ul>}
-            <div className="flex gap-2"><button type="button" onClick={add} className="btn btn-navy flex-1" data-testid="add">Add to order, {formatPrice(total)}</button></div>
+            <div className="flex gap-2"><button type="button" onClick={add} className="btn btn-navy flex-1" data-testid="add">Add to order</button></div>
             <a href={wa ?? "#size"} target={wa ? "_blank" : undefined} rel="noopener noreferrer" onClick={(e) => { if (!check()) e.preventDefault(); }} className="btn btn-line mt-2 w-full">Ask about this on WhatsApp</a>
-            <p className="mt-3 text-sm text-navy/80">{isDemo && "Prices are demo prices. "}Nothing is confirmed or charged here. GRADLY confirms price, availability and delivery on WhatsApp.</p>
+            <p className="mt-3 text-sm text-navy/80">Nothing is confirmed or charged here. GRADLY confirms the price, availability and delivery on WhatsApp.</p>
           </div>
           <div className="mt-5 border-t border-silver">
             <Fold title="Details and fit" open><ul className="list-disc space-y-1 ps-5">{p.details.map((d) => <li key={d}>{d}</li>)}</ul><p className="mt-3 text-sm">SKU {skuFor(slug, sel.color!, sel.size ?? "SIZE")}. Fabric composition and weight are added once the production sample is approved.</p>{p.backNote && <p className="mt-2 text-sm">{p.backNote}</p>}</Fold>
@@ -132,7 +128,7 @@ export function ProductView({ slug }: { slug: string }) {
       <AnimatePresence>{bar && (
         <motion.div initial={{ y: "110%" }} animate={{ y: 0 }} exit={{ y: "110%" }} transition={{ duration: 0.35, ease: [0.22, 0.8, 0.24, 1] }} className="fixed inset-x-0 bottom-0 z-30 border-t border-silver bg-mist pb-[env(safe-area-inset-bottom)]">
           <div className="gutter flex items-center gap-3 py-2.5"><span className="hidden h-14 w-12 bg-tile sm:block"><Img src={getColor(p, sel.color).front} alt="" sizes="48px" className="h-full w-full object-contain" /></span>
-            <div className="min-w-0 flex-1"><p className="heading truncate text-[.95rem]">{p.name}</p><p className="truncate text-sm">{formatPrice(total)}{isDemo && " demo price"}{sel.size && `, size ${sel.size}`}</p></div>
+            <div className="min-w-0 flex-1"><p className="heading truncate text-[.95rem]">{p.name}</p><p className="truncate text-sm">{colors[sel.color!].name}{sel.size && `, size ${sel.size}`}</p></div>
             <button type="button" onClick={add} className="btn btn-navy !min-h-12 !px-5">{sel.size ? "Add to order" : "Choose size"}</button></div>
         </motion.div>)}</AnimatePresence>
       <Panel open={guide} onClose={() => setGuide(false)} title="Size guide"><SizeTable chart={p.sizeChart} /><p className="mt-5">{p.fit}</p><p className="mt-3">Measure a hoodie you already like, laid flat, and compare. <a className="link" target="_blank" rel="noopener noreferrer" href={waLink(`Hi GRADLY, can you help me choose a size for ${p.name}?`)}>Ask us on WhatsApp</a> if you are between two sizes.</p></Panel>

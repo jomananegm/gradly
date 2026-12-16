@@ -14,7 +14,7 @@ export interface Stage {
 export function createStage(canvas: HTMLCanvasElement, opts: { draggable?: boolean | "mouse"; fov?: number } = {}): Stage {
   const small = Math.min(window.innerWidth, window.innerHeight) < 700;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-  let dpr = Math.min(window.devicePixelRatio || 1, small ? 1.75 : 1.6);
+  let dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.5);
   renderer.setPixelRatio(dpr); renderer.setClearColor(0, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(opts.fov ?? 28, 1, 0.1, 60); camera.position.set(0, 0, 6);

@@ -1,9 +1,12 @@
-# Replacing images, video and prices
+# Replacing images and video
 
 ## Prices
-1. Open `src/data/products.ts` and edit `price` on each product.
-2. Open `src/data/config.ts` and edit `nameEmbroidery` and the patch prices.
-3. When they are final, set `priceStatus: "live"`. Every demo label disappears from the site and from WhatsApp messages, and product prices are added to the search data.
+The site shows no prices. Every order and idea asks for the price in the WhatsApp chat.
+
+## Inspiration gallery
+`assets/source/inspo/` holds 14 pictures cut from the two screens you supplied. Names and lines are in `src/data/inspo.ts`.
+- Childhood photos in `throwback` and `gameover` were replaced with an empty photo space. A cartoon patch on `leen` was replaced with the GRADLY emblem.
+- `cinema`, `pennants` and others still show the names of other schools. Replace them with your own samples before launch.
 
 ## Images
 1. Put your photo in `assets/source` with the same path and name as the one it replaces, for example `assets/source/products/hoodies/capital-navy.png`. PNG, JPG and WebP all work. Delete the old file if the extension changed.

@@ -25,17 +25,17 @@ function sheet(key: string, back: boolean, step: number) {
 
 /** Loaded through a blob so the texture is never blocked by cross-origin rules. */
 const pictures = new Map<string, Promise<HTMLImageElement>>();
-export function picture(src: string): Promise<HTMLImageElement> {
-  let p = pictures.get(src);
+export function picture(src: string, max = 900): Promise<HTMLImageElement> {
+  const id = src + max; let p = pictures.get(id);
   if (!p) {
     p = (async () => {
-      const e = image(src), cand = e.srcSet?.split(", ").map((x) => x.split(" ")).filter(([, w]) => parseInt(w) <= (Math.min(innerWidth, innerHeight) < 700 ? 900 : 1400)).pop()?.[0] ?? e.src;
+      const e = image(src), cand = e.srcSet?.split(", ").map((x) => x.split(" ")).filter(([, w]) => parseInt(w) <= max).pop()?.[0] ?? e.src;
       const load = (u: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
       try { const r = await fetch(cand); if (!r.ok) throw 0; return await load(URL.createObjectURL(await r.blob())); } catch { return load(cand); }
-    })(); p.catch(() => pictures.delete(src)); pictures.set(src, p);
+    })(); p.catch(() => pictures.delete(id)); pictures.set(id, p);
   } return p;
 }
-export async function texture(src: string) { const t = new THREE.Texture(await picture(src)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; return t; }
+export async function texture(src: string, max?: number) { const t = new THREE.Texture(await picture(src, max)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; return t; }
 export const keyOf = (front: string) => front.split("/").pop()!;
 
 const blank = () => { const t = new THREE.DataTexture(new Uint8Array(4), 1, 1); t.needsUpdate = true; return t; };
@@ -75,9 +75,9 @@ function cloth(map: THREE.Texture, outline: THREE.Texture, back: boolean, u: U) 
 
 export interface Garment3D { group: THREE.Group; key: string; twist: number; rim: THREE.Color; stitch: number; tick(t: number): void; setCrest(c: HTMLCanvasElement | null, rect: [number, number, number, number]): void; setFront(c: HTMLCanvasElement | null): void }
 /** front: image path of the cut-out, for example "products/varsity/varsity-navy". */
-export async function loadGarment(front: string, step = 1): Promise<Garment3D> {
+export async function loadGarment(front: string, step = 1, max = 900): Promise<Garment3D> {
   const key = keyOf(front);
-  const [f, b] = await Promise.all([texture(front), texture(`3d/${key}`)]);
+  const [f, b] = await Promise.all([texture(front, max), texture(`3d/${key}`, max)]);
   const shared = { uTime: { value: 0 }, uTwist: { value: 0 }, uRim: { value: new THREE.Color(0.2, 0.22, 0.3) } };
   const mk = (): U => ({ ...shared, uArt: { value: blank() }, uStitch: { value: 1 }, uRect: { value: new THREE.Vector4(0.5, 0.5, 1, 1) }, uOutline: { value: f } });
   const uf = mk(), ub = mk(), group = new THREE.Group();
@@ -92,12 +92,14 @@ export async function loadGarment(front: string, step = 1): Promise<Garment3D> {
 }
 /** Where the crest sits on each flat back, as [x, y, width] in percent. */
 export const backArt: Record<string, [number, number, number]> = { varsity: [50, 51, 37], capital: [50, 57, 38], faculty: [50, 58, 38], zip: [50, 59, 36], crew: [50, 49, 39], tee: [50, 45, 37], sederi: [50, 36, 34], set: [64, 43, 22] };
-export function crestRect(key: string): [number, number, number, number] { const [x, y, w] = backArt[key.split("-")[0]]; return [x / 100, 1 - y / 100, w / 100, (w / 100) * 1.2 * (W / H)]; }
+/** Prints are larger than the embroidered crest. */
+const printArt: Record<string, [number, number, number]> = { varsity: [50, 52, 45], capital: [50, 59, 51], faculty: [50, 60, 50], zip: [50, 61, 50], crew: [50, 51, 52], tee: [50, 49, 50], sederi: [50, 39, 40], set: [64, 45, 29] };
+export function crestRect(key: string, print = false): [number, number, number, number] { const [x, y, w] = (print ? printArt : backArt)[key.split("-")[0]]; return [x / 100, 1 - y / 100, w / 100, (w / 100) * 1.2 * (W / H)]; }
 export type { CrestSpec };
 
 /** Many copies for the batch scene, cheap enough for phones. */
 export async function loadCrowd(front: string, max: number) {
-  const key = keyOf(front), [f, b] = await Promise.all([texture(front), texture(`3d/${key}`)]);
+  const key = keyOf(front), [f, b] = await Promise.all([texture(front, 480), texture(`3d/${key}`, 480)]);
   const u = (o: THREE.Texture): U => ({ uTime: { value: 0 }, uTwist: { value: 0 }, uRim: { value: new THREE.Color(0.25, 0.16, 0.16) }, uArt: { value: blank() }, uStitch: { value: 1 }, uRect: { value: new THREE.Vector4(0.5, 0.5, 1, 1) }, uOutline: { value: o } });
   const ub = u(f), uf = u(f);
   const fr = new THREE.InstancedMesh(sheet(key, false, 3), cloth(f, f, false, uf), max), bk = new THREE.InstancedMesh(sheet(key, true, 3), cloth(b, f, true, ub), max);

@@ -39,7 +39,7 @@ export function PatchPit() {
   }, [auto]);
   return (
     <section className="relative overflow-hidden bg-silver" aria-labelledby="pit-h">
-      <div className="gutter relative z-[6] flex flex-wrap items-end justify-between gap-5 pt-14 lg:pt-20"><div><h2 id="pit-h" className="display-xl max-w-[9ch]">Throw the patches</h2><p className="mt-4 max-w-[42ch]">Grab one. Fling it. This is your study break.</p></div><div className="flex flex-wrap gap-3"><button type="button" className="btn btn-burgundy" onClick={(e) => { shake.current(); tossCaps(e.clientX / innerWidth || 0.5, 1); }}>Shake everything</button><Link href="/customize" className="btn btn-navy">Put patches on mine</Link></div></div>
+      <div className="gutter relative z-[6] flex flex-wrap items-end justify-between gap-5 pt-14 lg:pt-20"><div><h2 id="pit-h" className="display-xl max-w-[9ch]">Throw the patches</h2><p dir="rtl" className="ar mt-4 max-w-[42ch] text-lg">امسك واحدة وارميها. بريك خمس دقايق من المذاكرة، ماحدش شايفك.</p></div><div className="flex flex-wrap gap-3"><button type="button" className="btn btn-burgundy" onClick={(e) => { shake.current(); tossCaps(e.clientX / innerWidth || 0.5, 1); }}>هزهم كلهم</button><Link href="/customize" className="btn btn-navy">حطهم على بتاعي</Link></div></div>
       <div ref={box} className="relative h-[min(96vw,560px)] select-none sm:h-[460px]">
         {toys.map((t) => (
           <div key={t.id} data-toy className={`absolute left-0 top-0 grid cursor-grab touch-none place-items-center rounded-full will-change-transform active:cursor-grabbing ${t.big ? "size-[clamp(92px,23vw,158px)]" : "size-[clamp(70px,17vw,112px)]"}`} style={{ background: t.face, color: t.ink, boxShadow: `inset 0 0 0 5px ${t.face}, inset 0 0 0 7px ${t.ink}66, 0 5px 0 rgba(10,17,34,.35)`, transform: "translateY(-400px)" }}>
@@ -47,7 +47,7 @@ export function PatchPit() {
             {t.text ? <span dir="auto" className="heading pointer-events-none px-[17%] text-center text-[clamp(.74rem,2.3vw,1.06rem)] font-extrabold leading-[1.1]">{t.text}</span> : t.art ? <PatchArt id={t.art} year="2027" className="pointer-events-none w-[88%]" /> : <svg viewBox="-34 -34 68 68" className="pointer-events-none w-[64%]" stroke="currentColor" aria-hidden><MarkShape mark={t.mark!} orbit={false} /></svg>}
           </div>))}
       </div>
-      <p className="gutter bg-navy py-4 text-sm text-ivory">No reviews yet, because nothing has shipped yet. Be the first one we repost: <a className="link" href={site.instagram.url} target="_blank" rel="noopener noreferrer">{site.instagram.handle}</a></p>
+      <p className="gutter bg-navy py-4 text-sm text-ivory"><span dir="rtl" className="ar">لسه ماشحناش حاجة، فمفيش ريفيوهات ومش هنألف. كن أول واحد ننزله ريبوست:</span> <a className="link" href={site.instagram.url} target="_blank" rel="noopener noreferrer">{site.instagram.handle}</a></p>
     </section>
   );
 }

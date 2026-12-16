@@ -1,5 +1,25 @@
 {
+ "3d/capital-black": {
+  "w": 1400,
+  "h": 1680,
+  "widths": [
+   160,
+   480,
+   900,
+   1400
+  ]
+ },
  "3d/capital-burgundy": {
+  "w": 1400,
+  "h": 1680,
+  "widths": [
+   160,
+   480,
+   900,
+   1400
+  ]
+ },
+ "3d/capital-grey": {
   "w": 1400,
   "h": 1680,
   "widths": [
@@ -19,7 +39,27 @@
    1400
   ]
  },
+ "3d/capital-lilac": {
+  "w": 1400,
+  "h": 1680,
+  "widths": [
+   160,
+   480,
+   900,
+   1400
+  ]
+ },
  "3d/capital-navy": {
+  "w": 1400,
+  "h": 1680,
+  "widths": [
+   160,
+   480,
+   900,
+   1400
+  ]
+ },
+ "3d/capital-sky": {
   "w": 1400,
   "h": 1680,
   "widths": [
@@ -557,6 +597,146 @@
    2200
   ]
  },
+ "inspo/campus": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/cassette": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/cinema": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/film": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/gameover": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/initials": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/lastepisode": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/leen": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/nickname": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/pennants": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/rollcall": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/signature": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/throwback": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
+ "inspo/wasta": {
+  "w": 960,
+  "h": 1200,
+  "widths": [
+   160,
+   480,
+   900,
+   960
+  ]
+ },
  "lookbook/burgundy-backpack": {
   "w": 1540,
   "h": 1680,
@@ -764,6 +944,16 @@
    1600
   ]
  },
+ "products/hoodies/back-black": {
+  "w": 1152,
+  "h": 1534,
+  "widths": [
+   160,
+   480,
+   900,
+   1152
+  ]
+ },
  "products/hoodies/back-burgundy": {
   "w": 1152,
   "h": 1534,
@@ -784,7 +974,27 @@
    1152
   ]
  },
+ "products/hoodies/back-grey": {
+  "w": 1152,
+  "h": 1534,
+  "widths": [
+   160,
+   480,
+   900,
+   1152
+  ]
+ },
  "products/hoodies/back-ivory": {
+  "w": 1152,
+  "h": 1534,
+  "widths": [
+   160,
+   480,
+   900,
+   1152
+  ]
+ },
+ "products/hoodies/back-lilac": {
   "w": 1152,
   "h": 1534,
   "widths": [
@@ -804,7 +1014,39 @@
    1152
   ]
  },
+ "products/hoodies/back-sky": {
+  "w": 1152,
+  "h": 1534,
+  "widths": [
+   160,
+   480,
+   900,
+   1152
+  ]
+ },
+ "products/hoodies/capital-black": {
+  "w": 1600,
+  "h": 1920,
+  "widths": [
+   160,
+   480,
+   900,
+   1400,
+   1600
+  ]
+ },
  "products/hoodies/capital-burgundy": {
+  "w": 1600,
+  "h": 1920,
+  "widths": [
+   160,
+   480,
+   900,
+   1400,
+   1600
+  ]
+ },
+ "products/hoodies/capital-grey": {
   "w": 1600,
   "h": 1920,
   "widths": [
@@ -826,7 +1068,29 @@
    1600
   ]
  },
+ "products/hoodies/capital-lilac": {
+  "w": 1600,
+  "h": 1920,
+  "widths": [
+   160,
+   480,
+   900,
+   1400,
+   1600
+  ]
+ },
  "products/hoodies/capital-navy": {
+  "w": 1600,
+  "h": 1920,
+  "widths": [
+   160,
+   480,
+   900,
+   1400,
+   1600
+  ]
+ },
+ "products/hoodies/capital-sky": {
   "w": 1600,
   "h": 1920,
   "widths": [

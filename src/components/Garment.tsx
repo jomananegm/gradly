@@ -1,6 +1,8 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
 import { Img } from "./Img";
+import { PrintArt } from "./PrintArt";
+import { isPrint } from "@/three/prints";
 import { Crest, PatchArt, StitchedName } from "./Stitch";
 import { colors, getFaculty, getMajor } from "@/data/taxonomy";
 import { defaultYear } from "@/data/config";
@@ -26,7 +28,8 @@ export function Garment({ product, sel, view, priority, sizes = "(min-width:1024
               ? { aspectRatio: "1152/1534", width: "max(100cqw, calc(100cqh * 1152 / 1534))" }
               : { aspectRatio: "1000/1200", width: "min(100cqw, calc(100cqh * 1000 / 1200))" }}>
               <Img src={src} alt={label} sizes={sizes} priority={priority} className="h-full w-full object-contain" />
-              {view === "back" && sel.design && f && m && (
+              {view === "back" && isPrint(sel.design) && <div style={at({ ...backSpot[product.backKind], w: backSpot[product.backKind].w * 1.18 })}><PrintArt sel={sel} dark={thread === "gold"} className="block w-full" /></div>}
+              {view === "back" && sel.design && !isPrint(sel.design) && f && m && (
                 <div style={at(backSpot[product.backKind])}>
                   <Crest key={[sel.design, f.slug, m.slug, sel.year, color.id].join()} design={sel.design} faculty={f.name} major={m.name} mark={m.mark} year={sel.year ?? defaultYear} thread={thread} className="block w-full" />
                 </div>

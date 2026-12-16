@@ -14,9 +14,9 @@ const fronts = {
   sederi: { name: { x: 31, y: 37, w: 16 }, patches: [{ x: 34, y: 60, w: 8.5 }, { x: 66, y: 60, w: 8.5 }] },
   set: { name: { x: 26, y: 27, w: 14 }, patches: [{ x: 8.5, y: 35, w: 6.5, r: 8 }, { x: 7.3, y: 43, w: 6.5, r: 8 }] },
 };
-export function frontSpots(p: Product): { name: Spot; patches: Spot[] } {
-  if (p.slug === "campus-sweat-set") return fronts.set;
-  if (p.slug === "finance-zip-hoodie") return fronts.zip;
-  return fronts[p.backKind];
+export function frontSpots(p: Product): { name: Spot; patches: Spot[]; mirror: number } {
+  if (p.slug === "campus-sweat-set") return { ...fronts.set, mirror: 72 };
+  if (p.slug === "finance-zip-hoodie") return { ...fronts.zip, mirror: 100 };
+  return { ...fronts[p.backKind], mirror: 100 };
 }
 export const at = (s: Spot): React.CSSProperties => ({ position: "absolute", left: `${s.x}%`, top: `${s.y}%`, width: `${s.w}%`, transform: `translate(-50%,-50%) rotate(${s.r ?? 0}deg)` });

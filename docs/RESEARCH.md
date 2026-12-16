@@ -18,5 +18,5 @@ Note: `https://www.bodega.com/` in the brief now redirects to a domain leasing p
 2. **Gold is only ever thread.** Champagne gold appears on embroidery and nowhere else, which keeps it special and avoids ornament.
 3. **Navy for story, silver for shopping.** Campaign sections are navy or burgundy. Product areas use a cool silver taken from the logo, where navy, burgundy and ivory garments all stand out.
 4. **The customizer uses garments, not boxes of text.** Crest, name and patches sit on the real garment image for each colour.
-5. **Honesty is part of the design.** Demo prices are labelled, stock is never claimed, the review section says there are no reviews yet, and every order reads as a pending request.
-6. **Motion never blocks.** Everything plays by itself and can be paused. Buttons and prices are usable from the first moment, and motion is held still for people who ask their device for less.
+5. **Honesty is part of the design.** Price is agreed in chat, stock is never claimed, the review section says there are no reviews yet, and every order reads as a pending request.
+6. **Motion never blocks.** Everything plays by itself and can be paused. Buttons are usable from the first moment, and motion is held still for people who ask their device for less.

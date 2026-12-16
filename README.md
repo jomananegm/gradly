@@ -18,7 +18,7 @@ npm run dev                  # http://localhost:3000
 | --- | --- |
 | `npm run build` then `npm start` | Production build and server |
 | `npm run typecheck` | TypeScript check |
-| `npm test` | Unit tests for prices, validation, cart and WhatsApp messages |
+| `npm test` | Unit tests for validation, cart and WhatsApp messages |
 | `npm run images` | Rebuilds `public/images` from `assets/source` |
 | `npm run preview:build` | Static single-page preview in `preview/dist`, for sharing only |
 
@@ -35,9 +35,10 @@ Any host that runs Node.js works the same way: `npm ci && npm run build && npm s
 
 | I want to change | File |
 | --- | --- |
-| A price, name, colour, size or description | `src/data/products.ts` |
-| Demo prices to final prices | `priceStatus` in `src/data/config.ts` |
-| Name embroidery, patch prices, shipping, delivery text | `src/data/config.ts` |
+| A name, colour, size or description | `src/data/products.ts` |
+| The inspiration gallery, vibes, ready phrases | `src/data/inspo.ts` |
+| Back designs (retro, episode, pennants and the rest) | `src/data/taxonomy.ts`, drawn in `src/three/prints.ts` |
+| Text limits, years, WhatsApp number, delivery text | `src/data/config.ts` |
 | Faculties, majors, categories, collections | `src/data/taxonomy.ts` |
 | Quiz, patches and card texts | `src/data/play.ts` |
 | Opening 3D show: majors, colours, speed | `src/data/show.ts` |
@@ -68,5 +69,6 @@ To add a CMS, replace the arrays in `src/data` with fetched data of the same sha
 - `docs/RESEARCH.md` research summary and design decisions
 - `docs/SITEMAP.md` sitemap and customer journeys
 - `docs/DESIGN-SYSTEM.md` brand design system
-- `docs/ASSETS.md` replacing images, video and prices, with a checklist
+- `docs/ASSETS.md` replacing images and video, with a checklist
+- `docs/UPLOADS.md` how pictures reach WhatsApp, and how to make it automatic
 - `docs/LAUNCH-CHECKLIST.md` what was tested and what is left before launch

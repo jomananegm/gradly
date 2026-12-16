@@ -12,7 +12,6 @@ import { categories, colors, faculties, getCategory, sizes } from "@/data/taxono
 import { waLink } from "@/lib/whatsapp";
 import type { CategorySlug, ColorId, Size } from "@/lib/types";
 
-type Sort = "featured" | "low" | "high";
 const base: Record<string, ColorId[]> = { Navy: ["navy", "navy-ivory"], Burgundy: ["burgundy", "burgundy-ivory"], Ivory: ["ivory"], Charcoal: ["charcoal"], Black: ["black"] };
 const toggle = <T,>(a: T[], v: T) => (a.includes(v) ? a.filter((x) => x !== v) : [...a, v]);
 
@@ -20,7 +19,7 @@ export function PreviewGrid({ category }: { category?: CategorySlug }) {
   const list = previewItems.filter((i) => !category || i.category === category);
   if (!list.length) return null;
   return (
-    <section className="mt-16"><h2 className="display-md">In development</h2><p className="mt-2 max-w-[56ch] text-navy/80">Concepts with no price or date yet. If enough people ask for one, it gets made.</p>
+    <section className="mt-16"><h2 className="display-md">In development</h2><p className="mt-2 max-w-[56ch] text-navy/80">Concepts with no date yet. If enough people ask for one, it gets made.</p>
       <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">{list.map((i) => (
         <li key={i.slug}><div className="relative aspect-[4/5] overflow-hidden bg-tile"><Img src={i.image} alt={`${i.name}, concept image`} sizes="(min-width:1024px) 25vw, 50vw" className={`absolute inset-0 h-full w-full ${i.fit === "contain" ? "object-contain p-[7%]" : "object-cover"}`} /></div>
           <h3 className="heading mt-3">{i.name}</h3><p className="text-sm text-navy/75">{i.note}</p><a className="link inline-block py-2 text-sm" href={waLink(`Hi GRADLY, I would like to see the ${i.name} made. Please let me know if it opens for orders.`)} target="_blank" rel="noopener noreferrer">Ask for this piece</a></li>))}</ul></section>
@@ -34,7 +33,6 @@ export function ShopView({ category }: { category?: CategorySlug }) {
   const [color, setColor] = useState<string[]>([]);
   const [size, setSize] = useState<Size[]>([]);
   const [major, setMajor] = useState<string>(q.get("major") ?? "");
-  const [sort, setSort] = useState<Sort>("featured");
   const [open, setOpen] = useState(false);
   const pool = useMemo(() => products.filter((p) => !category || p.category === category), [category]);
   const list = useMemo(() => pool.filter((p) =>
@@ -42,7 +40,7 @@ export function ShopView({ category }: { category?: CategorySlug }) {
     (!color.length || color.some((k) => p.colors.some((c) => base[k].includes(c.id)))) &&
     (!size.length || size.some((s) => p.sizes[s] && p.sizes[s] !== "off")) &&
     (!major || !p.majors.length || p.majors.includes(major)))
-    .sort((a, b) => (sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : a.order - b.order)), [pool, type, color, size, major, sort]);
+    .sort((a, b) => a.order - b.order), [pool, type, color, size, major]);
   const types = [...new Set(pool.map((p) => p.type))];
   const colorKeys = Object.keys(base).filter((k) => pool.some((p) => p.colors.some((c) => base[k].includes(c.id))));
   const chips: [string, () => void][] = [
@@ -72,7 +70,6 @@ export function ShopView({ category }: { category?: CategorySlug }) {
             <div className="flex items-center justify-between gap-3 border-y border-silver py-2.5">
               <button type="button" onClick={() => setOpen(true)} className="heading inline-flex min-h-11 items-center gap-2 lg:hidden"><SlidersHorizontal size={18} />Filter{chips.length > 0 && ` (${chips.length})`}</button>
               <p className="hidden sm:block" role="status">{list.length} {list.length === 1 ? "piece" : "pieces"}</p>
-              <label className="flex items-center gap-2"><span className="text-sm">Sort</span><select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="min-h-11 bg-transparent font-medium"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>
             </div>
             {chips.length > 0 && <div className="mt-4 flex flex-wrap items-center gap-2">{chips.map(([t, f]) => <button key={t} type="button" onClick={f} aria-label={`Remove filter ${t}`} className="inline-flex min-h-10 items-center gap-1.5 bg-navy px-3 text-sm text-ivory">{t}<X size={14} /></button>)}<button type="button" onClick={clear} className="link min-h-10 px-2 text-sm">Clear all</button></div>}
             {list.length ? (

@@ -8,4 +8,4 @@ export const acts: Act[] = [
   { slug: "accounting", word: "Accounting", major: "Accounting", mark: "accounting", product: "capital-hoodie", color: "navy", front: "products/hoodies/capital-navy", field: "#f4ebdd", tone: "dark", rim: "#4a5880" },
   { slug: "management", word: "Management", major: "Management", mark: "management", product: "faculty-varsity-jacket", color: "burgundy-ivory", front: "products/varsity/varsity-burgundy", field: "#101a30", tone: "light", rim: "#8a5560" },
 ];
-export const ACT_TIME = 3.9;
+export const ACT_TIME = 3.5;

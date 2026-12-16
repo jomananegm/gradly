@@ -1,9 +1,9 @@
 import { commerce } from "@/data/config";
-import { getMajor } from "@/data/taxonomy";
+import { getMajor, needsMajor } from "@/data/taxonomy";
 import { getProduct } from "@/data/products";
 import type { Selection } from "./types";
 
-export type Errors = Partial<Record<"product" | "faculty" | "major" | "design" | "color" | "size" | "year" | "name" | "patches" | "qty", string>>;
+export type Errors = Partial<Record<"product" | "faculty" | "major" | "design" | "color" | "size" | "year" | "name" | "patches" | "qty" | "phrase" | "sleeve" | "school", string>>;
 
 /** Latin and Arabic letters, numbers, spaces, dots, hyphens and apostrophes. */
 const NAME = /^[\p{Script=Latin}\p{Script=Arabic}\d .'’-]*$/u;
@@ -17,13 +17,15 @@ export function validate(s: Selection, mode: "product" | "customize"): Errors {
   if (!s.size) e.size = "Choose a size.";
   else if (!p.sizes[s.size] || p.sizes[s.size] === "off") e.size = `${s.size} is not offered in this style.`;
   if (mode === "customize") {
-    if (!s.faculty) e.faculty = "Choose your faculty.";
-    if (!getMajor(s.faculty, s.major)) e.major = "Choose your major.";
-    if (!s.design) e.design = "Choose a design for the back.";
-    if (!s.year) e.year = "Choose your graduation year.";
+    if (needsMajor(s.design) && !s.faculty) e.faculty = "اختار كليتك.";
+    if (needsMajor(s.design) && !getMajor(s.faculty, s.major)) e.major = "التصميم ده محتاج تخصصك. اختاره من هنا.";
+    if (!s.design) e.design = "اختار تصميم للضهر.";
+    if (!s.year) e.year = "اختار سنة دفعتك.";
   }
   if (s.name.trim().length > commerce.nameMaxLength) e.name = `Keep the name to ${commerce.nameMaxLength} characters.`;
   else if (!NAME.test(s.name)) e.name = "Use letters, numbers, spaces, dots or hyphens.";
+  if ((s.phrase ?? "").length > commerce.phraseMaxLength) e.phrase = `خليها ${commerce.phraseMaxLength} حرف بالكتير.`;
+  if ((s.sleeve ?? "").length > commerce.sleeveMaxLength) e.sleeve = `خليها ${commerce.sleeveMaxLength} حروف بالكتير.`;
   if (s.patches.length > commerce.maxPatches) e.patches = `Choose up to ${commerce.maxPatches} patches.`;
   if (!Number.isInteger(s.qty) || s.qty < 1 || s.qty > commerce.maxQty) e.qty = `Choose between 1 and ${commerce.maxQty}.`;
   return e;

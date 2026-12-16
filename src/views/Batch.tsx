@@ -61,7 +61,7 @@ export function BatchView() {
           <div className="mt-4">{In({ id: "notes", label: "Anything else (optional)", children: <textarea id="b-notes" rows={3} maxLength={400} className="field" value={s.notes} onChange={(e) => set({ notes: e.target.value })} /> })}</div>
         </form>
         <aside className="self-start bg-mist p-5 lg:sticky lg:top-24 lg:p-8"><Img src={(p.colors.find((c) => c.id === s.color) ?? p.colors[0]).front} alt={`${p.name} in ${colors[s.color].name}`} sizes="400px" className="mx-auto h-72 w-auto object-contain" />
-          <p className="mt-4"><span className="font-display text-7xl font-medium leading-none lining-nums" data-testid="batch-total">{total}</span> <span className="heading">pieces</span></p><p className="mt-2">{p.name}, {colors[s.color].name}</p><p className="text-navy/80">{f.name}, Class of {s.year}</p><p className="mt-4 text-sm">Batch pricing is quoted per order, so there is no total here.</p>
+          <p className="mt-4"><span className="font-display text-7xl font-medium leading-none lining-nums" data-testid="batch-total">{total}</span> <span className="heading">pieces</span></p><p className="mt-2">{p.name}, {colors[s.color].name}</p><p className="text-navy/80">{f.name}, Class of {s.year}</p><p className="mt-4 text-sm">We send the quote on WhatsApp.</p>
           <a data-testid="batch-send" href={waLink(batchMessage(inq))} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (!check()) e.preventDefault(); else track("generate_lead", { method: "batch", pieces: total }); }} className="btn btn-wa mt-5 w-full">Send inquiry on WhatsApp</a><p className="mt-2.5 text-sm">This is an inquiry, not an order. Nothing is booked until GRADLY confirms it.</p></aside>
       </div></section>
     </>

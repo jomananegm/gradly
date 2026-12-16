@@ -12,6 +12,7 @@
 /faculty/[other]               Request page for a faculty that is not open
 /product/[slug]                8 products
 /customize                     Customize your Gradly
+/ideas                         Upload inspiration, pick colours, send to WhatsApp
 /lookbook                      Interactive lookbook
 /batch                         Batch orders
 /order                         Order summary

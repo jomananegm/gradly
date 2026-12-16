@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { acts, ACT_TIME } from "@/data/show";
 import { getProduct } from "@/data/products";
-import { formatPrice, isDemo } from "@/lib/pricing";
 import { setTone, usePaused } from "@/lib/motion";
 import type { HeroApi } from "@/three/scenes";
 import { Img } from "./Img";
@@ -35,9 +34,10 @@ export function HeroShow() {
         build={(m, st) => m.heroScene(st, { act: (k) => { setI(k); setN((v) => v + 1); }, ready: () => {} })} />
       <div className="gutter pointer-events-none absolute inset-x-0 bottom-0 grid gap-4 pb-5 sm:pb-8 lg:grid-cols-[1fr_auto] lg:items-end [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
         <div><h1 className="font-display text-[clamp(2.1rem,4.4vw,4.2rem)] font-medium leading-[.92] tracking-[-.03em]">Your degree.<br />Your identity.</h1>
-          <p className="mt-3 text-[.95rem]" aria-live="off"><Link href={`/product/${p.slug}?color=${a.color}`} className="heading underline-offset-4 hover:underline">{p.name}</Link>, {formatPrice(p.price)}{isDemo && " demo price"}</p></div>
+          <p dir="rtl" className="ar mt-2 text-start sm:mt-3 text-[clamp(1.15rem,2vw,1.6rem)] font-extrabold leading-snug" style={{ textAlign: "left" }}>تعبت فيها سنين. البسها بقى.</p>
+          <p className="mt-2 text-[.9rem] [@media(max-width:640px)_and_(max-height:700px)]:hidden" aria-live="off"><Link href={`/product/${p.slug}?color=${a.color}`} className="heading underline-offset-4 hover:underline">{p.name}</Link></p></div>
         <div className="lg:text-end">
-          <div className="flex gap-2 lg:justify-end"><Link href="/shop" className="btn max-sm:flex-1 max-sm:px-2 max-sm:text-[.86rem]" style={{ ["--face" as string]: ink, ["--ink" as string]: a.field }}>Shop the collection</Link><Link href={`/customize?major=${a.slug}&product=${a.product}&color=${a.color}`} className="btn btn-line max-sm:flex-1 max-sm:px-2 max-sm:text-[.86rem]">Make yours</Link></div>
+          <div className="flex gap-2 lg:justify-end"><Link href="/shop" className="btn max-sm:flex-1 max-sm:px-2 max-sm:text-[.86rem]" style={{ ["--face" as string]: ink, ["--ink" as string]: a.field }}>شوف الكولكشن</Link><Link href={`/customize?major=${a.slug}&product=${a.product}&color=${a.color}&design=crest`} className="btn btn-line max-sm:flex-1 max-sm:px-2 max-sm:text-[.86rem]">اعمل هوديك</Link></div>
           <div className="mt-3 flex items-center gap-3 lg:justify-end"><div className="flex flex-1 gap-1.5 lg:w-72 lg:flex-none" role="group" aria-label="Choose a major to show">{acts.map((x, k) => <button key={x.slug} type="button" aria-label={x.major} aria-current={k === i} onClick={() => api.current?.jump(k)} className="group flex h-11 flex-1 items-center"><span className="relative block h-[3px] w-full overflow-hidden bg-current/25">{k === i && <span key={n} className="absolute inset-0 origin-left bg-current" style={{ animation: `fill ${ACT_TIME}s linear both`, animationPlayState: paused ? "paused" : "running" }} />}</span></button>)}</div><MotionToggle /></div>
         </div>
       </div>

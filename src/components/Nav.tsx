@@ -13,11 +13,11 @@ import { Img } from "./Img";
 
 const main = [
   { href: "/shop", label: "Shop", image: "campaigns/rack" }, { href: "/collections", label: "Collections", image: "campaigns/back-crest" },
-  { href: "/customize", label: "Customize", image: "details/emblem" }, { href: "/lookbook", label: "Lookbook", image: "lookbook/varsity-skirt" },
+  { href: "/customize", label: "Customize", image: "details/emblem" }, { href: "/ideas", label: "ابعت فكرتك", image: "inspo/cassette" }, { href: "/lookbook", label: "Lookbook", image: "lookbook/varsity-skirt" },
   { href: "/batch", label: "Batch orders", image: "campaigns/batch" }, { href: "/about", label: "About", image: "campaigns/plaque" },
 ];
 /** Pages whose first screen is a dark photo or colour field. */
-const overDark = (p: string) => p === "/" || p === "/lookbook" || p === "/batch" || p.startsWith("/faculty/business") || p.startsWith("/collections/") || p === "/about";
+const overDark = (p: string) => p === "/" || p === "/lookbook" || p === "/ideas" || p === "/batch" || p.startsWith("/faculty/business") || p.startsWith("/collections/") || p === "/about";
 
 export function Nav() {
   const path = usePathname() || "/";
@@ -65,7 +65,7 @@ export function Nav() {
           </div>
           <Link href="/" aria-label="GRADLY home" className="flex items-center gap-3"><Emblem tone={light ? "silver" : "navy"} className="h-11 w-auto lg:h-[3.4rem]" /><Wordmark tone={light ? "silver" : "navy"} className="hidden h-[18px] w-auto sm:block" /></Link>
           <div className="flex items-center justify-end gap-8">
-            <nav aria-label="More" className="hidden gap-8 lg:flex">{item("Customize", "/customize")}{item("Lookbook", "/lookbook")}{item("About", "/about")}</nav>
+            <nav aria-label="More" className="hidden gap-8 lg:flex">{item("Customize", "/customize")}{item("ابعت فكرتك", "/ideas")}{item("Lookbook", "/lookbook")}</nav>
             <button type="button" onClick={() => drawer.set(true)} aria-label={`Open your order, ${count} ${count === 1 ? "piece" : "pieces"}`} className="relative -me-2.5 grid size-11 place-items-center">
               <ShoppingBag size={22} />
               <AnimatePresence>{count > 0 && <motion.span key={count} initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 18 }} className={`heading absolute right-0 top-0.5 grid size-5 place-items-center rounded-full text-xs ${light ? "bg-ivory text-navy" : "bg-burgundy text-ivory"}`}>{count}</motion.span>}</AnimatePresence>

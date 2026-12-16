@@ -5,7 +5,6 @@ import { useAutoplay } from "@/lib/motion";
 import { colors } from "@/data/taxonomy";
 import type { Product } from "@/lib/types";
 import { Img } from "./Img";
-import { Price } from "./Price";
 import { Swatches } from "./Swatches";
 
 const fields = ["#d3d8df", "#e8dccb", "#d9c3c8", "#c9d0e0"];
@@ -27,7 +26,6 @@ export function ProductCard({ product: p, priority, sizes = "(min-width:1024px) 
       <div className="pt-3">
         <h3 className="heading text-[.95rem] sm:text-base"><Link href={href} className="hover:underline underline-offset-4">{p.name}</Link></h3>
         <p className="mt-.5 hidden text-sm text-navy/75 sm:block">{p.short}</p>
-        <Price amount={p.price} className="mt-1 block text-[.95rem]" />
         <div className="-ms-2 mt-0.5"><Swatches name={`${p.name} colours`} size={20} options={p.colors.map((x) => x.id)} value={cid} onChange={setCid} /></div>
       </div>
     </article>

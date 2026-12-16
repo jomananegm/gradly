@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { categories } from "@/data/taxonomy";
 import { site } from "@/data/config";
-import { isDemo } from "@/lib/pricing";
 import { waLink } from "@/lib/whatsapp";
 import { FullLogo } from "./Logo";
 
 const cols: [string, [string, string][]][] = [
   ["Shop", [["/shop", "Shop all"], ...categories.map((c) => [`/shop/${c.slug}`, c.name] as [string, string])]],
-  ["GRADLY", [["/faculty", "Faculties"], ["/customize", "Customize"], ["/batch", "Batch orders"], ["/lookbook", "Lookbook"], ["/about", "About"]]],
+  ["GRADLY", [["/faculty", "Faculties"], ["/customize", "Customize"], ["/ideas", "Send your idea"], ["/batch", "Batch orders"], ["/lookbook", "Lookbook"], ["/about", "About"]]],
   ["Help", [["/size-guide", "Size guide"], ["/faq", "FAQ"], ["/contact", "Contact"], ["/shipping", "Shipping"], ["/returns", "Returns"], ["/privacy", "Privacy"]]],
 ];
 export function Footer() {
@@ -26,7 +25,7 @@ export function Footer() {
         </div>
       </div>
       <div className="gutter border-t border-ivory/15 py-5 text-sm text-ivory/75">
-        {isDemo && <p>Pre-launch preview. Product images are concept visuals and prices are demo prices. Orders are requests until GRADLY confirms them.</p>}
+        <p>Pre-launch preview. Product images are concept visuals. Orders are requests until GRADLY confirms them on WhatsApp.</p>
         <p className="mt-1">{new Date().getFullYear()} GRADLY, Egypt</p>
       </div>
     </footer>
