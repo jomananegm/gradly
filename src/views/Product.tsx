@@ -112,7 +112,7 @@ export function ProductView({ slug }: { slug: string }) {
           <div ref={buy} className="pt-5">
             <div className="flex gap-2"><button type="button" onClick={add} className="btn btn-navy flex-1" data-testid="add">Add to order</button></div>
             <a href={wa ?? "#size"} target={wa ? "_blank" : undefined} rel="noopener noreferrer" onClick={(e) => { if (!check()) e.preventDefault(); }} className="btn btn-line mt-2 w-full">Ask about this on WhatsApp</a>
-            <p className="mt-3 text-sm text-navy/80">Nothing is confirmed or charged here. GRADLY confirms the price, availability and delivery on WhatsApp.</p>
+            <p className="mt-3 text-sm text-navy/80">We confirm the price, availability and delivery with you on WhatsApp.</p>
           </div>
           <div className="mt-5 border-t border-silver">
             <Fold title="Details and fit" open><ul className="list-disc space-y-1 ps-5">{p.details.map((d) => <li key={d}>{d}</li>)}</ul><p className="mt-3 text-sm">SKU {skuFor(slug, sel.color!, sel.size ?? "SIZE")}. Fabric composition and weight are added once the production sample is approved.</p>{p.backNote && <p className="mt-2 text-sm">{p.backNote}</p>}</Fold>

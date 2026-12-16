@@ -1,6 +1,8 @@
+import { getMajor } from "@/data/taxonomy";
 import { describe, expect, it } from "vitest";
 import { previewItems, products } from "@/data/products";
 import { categories, faculties } from "@/data/taxonomy";
+import { detailErrors } from "@/lib/details";
 import { inspo } from "@/data/inspo";
 import { image } from "@/lib/assets";
 import { itemKey, sanitize } from "@/lib/cart";
@@ -40,13 +42,23 @@ describe("whatsapp", () => {
   });
   it("carries every required detail", () => {
     const msg = orderMessage([item()]);
-    for (const t of ["The Capital Hoodie", skuFor("capital-hoodie", "navy", "M"), "Business", "Finance", "Midnight Navy", "Size: M", "Nour", "2027", "Quantity: 2", "Graduation cap", "pending until GRADLY confirms"]) expect(msg).toContain(t);
+    for (const t of ["The Capital Hoodie", skuFor("capital-hoodie", "navy", "M"), "Business", "Finance", "Midnight Navy", "Size: M", "Nour", "2027", "Quantity: 2", "Graduation cap", "Please confirm"]) expect(msg).toContain(t);
   });
-  it("writes a batch inquiry", () => expect(batchMessage({ contact: "Nour", university: "Cairo", faculty: "Business", major: "", collection: "Class of 2027", product: "Faculty Varsity Jacket", color: "Navy", year: "2027", sizes: { M: 10, L: 5, XS: 0 }, names: true, notes: "" })).toContain("Total pieces: 15\nSizes: M x 10, L x 5"));
+  it("writes a batch inquiry", () => expect(batchMessage({ phone: "01012345678", contact: "Nour", university: "Cairo", faculty: "Business", major: "", collection: "Class of 2027", product: "Faculty Varsity Jacket", color: "Navy", year: "2027", sizes: { M: 10, L: 5, XS: 0 }, names: true, notes: "" })).toContain("Total pieces: 15\nSizes: M x 10, L x 5"));
+});
+describe("details", () => {
+  it("requires every answer and a real mobile number", () => {
+    expect(Object.keys(detailErrors({ name: "", phone: "", university: "", major: "", city: "" }))).toHaveLength(5);
+    const ok = { name: "Nour Hassan", phone: "010 1234 5678", university: "AUC", major: "Business, Statistics", city: "Giza" };
+    expect(detailErrors(ok)).toEqual({}); expect(detailErrors({ ...ok, phone: "12345" })).toHaveProperty("phone");
+    expect(orderMessage([item()], ok)).toContain("Mobile: 01012345678");
+  });
+  it("has Statistics and MIS", () => { for (const m of ["statistics", "mis"]) expect(getMajor("business", m)).toBeTruthy(); });
 });
 describe("ideas", () => {
-  const idea = { name: "ملك", school: "", year: "2027", piece: "", colors: ["نبيتي", "#7f5af0"], vibes: ["ريترو"], liked: ["G-01 شريط التسعينات"], text: "كاسيتات & نجوم", qty: "", photos: 2 };
-  it("writes the brief and says pictures follow", () => { const m = ideaMessage(idea); for (const t of ["ملك", "#7f5af0", "G-01", "كاسيتات & نجوم", "صورتين"]) expect(m).toContain(t); expect(m).not.toContain("المدرسة"); expect(new URL(waLink(m)).searchParams.get("text")).toBe(m); });
+  const who = { name: "Nour Hassan", phone: "٠١٠ ١٢٣٤ ٥٦٧٨", university: "Cairo University", major: "Business, MIS", city: "Giza" };
+  const idea = { who, year: "2027", piece: "Not sure yet", colors: ["Burgundy", "#7f5af0"], vibes: ["Retro"], liked: ["G-01 90s Tape"], text: "كاسيتات & نجوم", qty: "2", photos: 2 };
+  it("writes the brief and says pictures follow", () => { const m = ideaMessage(idea); for (const t of ["Nour Hassan", "01012345678", "Cairo University", "Business, MIS", "Giza", "#7f5af0", "G-01", "كاسيتات & نجوم", "2 pictures"]) expect(m).toContain(t); expect(new URL(waLink(m)).searchParams.get("text")).toBe(m); });
   it("puts links in the message when uploads are on", () => expect(ideaMessage({ ...idea, links: ["https://x.test/1.jpg"] })).toContain("https://x.test/1.jpg"));
 });
 describe("cart", () => {

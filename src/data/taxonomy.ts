@@ -29,29 +29,31 @@ export const collections: { slug: CollectionSlug; name: string; line: string; bo
 ];
 
 export const designs: { id: DesignId; name: string; line: string; needsMajor?: boolean }[] = [
-  { id: "retro", name: "شريط التسعينات", line: "سنيور وكاسيتات وذكريات" },
-  { id: "episode", name: "الحلقة الأخيرة", line: "كلاكيت آخر مرة والله" },
-  { id: "pennants", name: "الرايات", line: "اسمك على علم" },
-  { id: "doodle", name: "شخبطة ديسك", line: "زي آخر صفحة في الكشكول" },
-  { id: "roll", name: "كشف الأسامي", line: "اسمك مكرر لحد ما يحفظوه" },
-  { id: "photo", name: "أنا وأنا صغير", line: "صورتك زمان بكاب التخرج" },
-  { id: "crest", name: "شعار الكلية", line: "كليتك وتخصصك ودفعتك", needsMajor: true },
-  { id: "year", name: "سنة الدفعة", line: "الرقم كبير والباقي تفاصيل", needsMajor: true },
-  { id: "mark", name: "رمز التخصص", line: "اللي فاهم فاهم", needsMajor: true },
+  { id: "retro", name: "90s Tape", line: "Cassettes, campus, class of" },
+  { id: "episode", name: "The Last Episode", line: "Clapperboard, popcorn, the end" },
+  { id: "pennants", name: "Pennants", line: "Your name on a flag" },
+  { id: "doodle", name: "Desk Doodles", line: "Like the last page of your notebook" },
+  { id: "roll", name: "Roll Call", line: "Your name, line after line" },
+  { id: "photo", name: "Little Me", line: "Your childhood photo with a cap" },
+  { id: "crest", name: "Faculty Crest", line: "Faculty, major and class", needsMajor: true },
+  { id: "year", name: "Class Year", line: "The year, front and centre", needsMajor: true },
+  { id: "mark", name: "Major Symbol", line: "One symbol, nothing else", needsMajor: true },
 ];
 export const needsMajor = (d?: DesignId | null) => !!designs.find((x) => x.id === d)?.needsMajor;
 
 export const faculties: Faculty[] = [
   {
     slug: "business", name: "Business", status: "open", mark: "business",
-    line: "The first GRADLY edition. Seven majors, one crest.",
+    line: "The first GRADLY edition. Nine majors, one crest.",
     majors: [
       { slug: "finance", name: "Finance", mark: "finance", line: "For the ones who read the chart before the caption." },
       { slug: "accounting", name: "Accounting", mark: "accounting", line: "Everything balances. Including the outfit." },
       { slug: "marketing", name: "Marketing", mark: "marketing", line: "You already know the jacket is the message." },
       { slug: "management", name: "Management", mark: "management", line: "Somebody has to run the group project." },
       { slug: "economics", name: "Economics", mark: "economics", line: "Where the curves meet." },
-      { slug: "business-information-systems", name: "Information Systems", mark: "bis", line: "Half business, half logic, fully connected." },
+      { slug: "business-information-systems", name: "BIS", mark: "bis", line: "Business Information Systems. Half business, half logic, fully connected." },
+      { slug: "mis", name: "MIS", mark: "mis", line: "Management Information Systems. You run the system and the people using it." },
+      { slug: "statistics", name: "Statistics", mark: "statistics", line: "Every number has a story. You can prove yours." },
       { slug: "international-business", name: "International Business", mark: "international", line: "One campus, every market." },
     ],
   },

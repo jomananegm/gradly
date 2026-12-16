@@ -99,7 +99,7 @@ export function Nav() {
             </ul>
             <div className="gutter grid grid-cols-2 gap-x-6 py-7">
               {[["/size-guide", "Size guide"], ["/faq", "FAQ"], ["/contact", "Contact"], ["/shipping", "Shipping"]].map(([h, l]) => <Link key={h} href={h} onClick={() => setMenu(false)} className="py-2.5">{l}</Link>)}
-              <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" className="col-span-2 py-2.5">{site.instagram.handle}</a>
+              <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" className="py-2.5">Instagram</a><a href={site.tiktok.url} target="_blank" rel="noopener noreferrer" className="py-2.5">TikTok</a>
             </div>
           </motion.div>
         )}

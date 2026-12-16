@@ -19,7 +19,7 @@ export function PreviewGrid({ category }: { category?: CategorySlug }) {
   const list = previewItems.filter((i) => !category || i.category === category);
   if (!list.length) return null;
   return (
-    <section className="mt-16"><h2 className="display-md">In development</h2><p className="mt-2 max-w-[56ch] text-navy/80">Concepts with no date yet. If enough people ask for one, it gets made.</p>
+    <section className="mt-16"><h2 className="display-md">In development</h2><p className="mt-2 max-w-[56ch] text-navy/80">Not out yet. Ask for the one you want and we will tell you when it opens.</p>
       <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">{list.map((i) => (
         <li key={i.slug}><div className="relative aspect-[4/5] overflow-hidden bg-tile"><Img src={i.image} alt={`${i.name}, concept image`} sizes="(min-width:1024px) 25vw, 50vw" className={`absolute inset-0 h-full w-full ${i.fit === "contain" ? "object-contain p-[7%]" : "object-cover"}`} /></div>
           <h3 className="heading mt-3">{i.name}</h3><p className="text-sm text-navy/75">{i.note}</p><a className="link inline-block py-2 text-sm" href={waLink(`Hi GRADLY, I would like to see the ${i.name} made. Please let me know if it opens for orders.`)} target="_blank" rel="noopener noreferrer">Ask for this piece</a></li>))}</ul></section>
@@ -59,7 +59,7 @@ export function ShopView({ category }: { category?: CategorySlug }) {
   return (
     <div className="gutter pb-24 pt-28 lg:pt-36">
       <h1 className="display-lg">{cat?.name ?? "Shop all"}</h1>
-      <p className="mt-3 max-w-[52ch] text-navy/80">{cat?.line ?? "The Business Faculty pilot. Eight pieces, ready for your crest, your major and your name."}</p>
+      <p className="mt-3 max-w-[52ch] text-navy/80">{cat?.line ?? "Eight pieces from the Business Faculty edition, ready for your crest, your major and your name."}</p>
       <nav aria-label="Categories" className="rail -mx-4 mt-7 gap-2 px-4 sm:mx-0 sm:flex-wrap sm:px-0">
         {[{ slug: "", name: "All" }, ...categories].map((c) => { const on = (category ?? "") === c.slug; return <Link key={c.slug} href={`/shop${c.slug && "/" + c.slug}`} aria-current={on ? "page" : undefined} className={`heading inline-flex min-h-11 items-center whitespace-nowrap border px-4 text-sm transition-colors ${on ? "border-navy bg-navy text-ivory" : "border-silver hover:border-navy"}`}>{c.name}</Link>; })}
       </nav>

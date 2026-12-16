@@ -21,11 +21,12 @@ export function Footer() {
           {cols.map(([t, l]) => <nav key={t} aria-label={t}><h2 className="heading">{t}</h2><ul className="mt-3">{l.map(([h, n]) => <li key={h}><Link href={h} className="inline-block py-1.5 text-ivory/80 transition-colors hover:text-ivory">{n}</Link></li>)}</ul></nav>)}
           <div><h2 className="heading">Talk to us</h2><ul className="mt-3 text-ivory/80">
             <li><a className="inline-block py-1.5 hover:text-ivory" href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp {site.whatsapp.display}</a></li>
-            <li><a className="inline-block py-1.5 hover:text-ivory" href={site.instagram.url} target="_blank" rel="noopener noreferrer">Instagram {site.instagram.handle}</a></li></ul></div>
+            <li><a className="inline-block py-1.5 hover:text-ivory" href={site.instagram.url} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a className="inline-block py-1.5 hover:text-ivory" href={site.tiktok.url} target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div>
         </div>
       </div>
       <div className="gutter border-t border-ivory/15 py-5 text-sm text-ivory/75">
-        <p>Pre-launch preview. Product images are concept visuals. Orders are requests until GRADLY confirms them on WhatsApp.</p>
+        <p>Photos are sample visuals, so the final piece can vary slightly. We confirm every order with you on WhatsApp.</p>
         <p className="mt-1">{new Date().getFullYear()} GRADLY, Egypt</p>
       </div>
     </footer>

@@ -8,6 +8,8 @@ import { cart, drawer, useCart, useDrawer } from "@/lib/cart";
 import { describeItem, orderMessage, waLink } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
 import type { CartItem } from "@/lib/types";
+import { useDetails } from "@/lib/details";
+import { DetailsForm, checkDetails } from "./DetailsForm";
 import { Panel } from "./Dialog";
 import { Img } from "./Img";
 
@@ -40,14 +42,16 @@ export function CartLine({ item, full }: { item: CartItem; full?: boolean }) {
 
 export function Summary({ items }: { items: CartItem[] }) {
   const n = items.reduce((t, i) => t + i.qty, 0);
-  return <p><span className="heading text-lg" data-testid="total">{n} {n === 1 ? "piece" : "pieces"}</span><span dir="rtl" className="mt-1 block text-sm text-navy/80">السعر والتوصيل بنتفق عليهم على الواتساب قبل أي حاجة.</span></p>;
+  return <p><span className="heading text-lg" data-testid="total">{n} {n === 1 ? "piece" : "pieces"}</span><span className="mt-1 block text-sm text-navy/80">Price and delivery are agreed with you on WhatsApp.</span></p>;
 }
 
 export function SendOrder({ items }: { items: CartItem[] }) {
+  const { d } = useDetails();
   return (
     <div>
-      <a href={waLink(orderMessage(items))} target="_blank" rel="noopener noreferrer" data-testid="send-order" onClick={() => track("begin_checkout", { items: items.length })} className="btn btn-wa w-full">Send request on WhatsApp</a>
-      <p className="mt-2.5 text-sm text-navy/80">Sending the message does not confirm an order. It stays a pending request until GRADLY replies with the price, availability and delivery.</p>
+      <h3 className="heading mb-3 text-lg">Your details</h3><DetailsForm className="mb-5" />
+      <a href={waLink(orderMessage(items, d))} target="_blank" rel="noopener noreferrer" data-testid="send-order" onClick={(e) => { if (!checkDetails()) { e.preventDefault(); return; } track("begin_checkout", { items: items.length }); }} className="btn btn-wa w-full">Send request on WhatsApp</a>
+      <p className="mt-2.5 text-sm text-navy/80">Your order starts once we confirm it with you in the chat.</p>
     </div>
   );
 }

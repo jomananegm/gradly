@@ -6,6 +6,8 @@ export const site = {
   description: "Collegiate streetwear from Egypt, embroidered with your faculty, your major and your name. First drop: Business, Class of 2027.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   instagram: { handle: "@gradly_official", url: "https://www.instagram.com/gradly_official" },
+  /** Check this is your exact TikTok username. */
+  tiktok: { handle: "@gradly_official", url: "https://www.tiktok.com/@gradly_official" },
   whatsapp: { international: "201013707265", display: "01013707265" },
 };
 

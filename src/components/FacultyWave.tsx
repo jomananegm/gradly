@@ -10,7 +10,7 @@ export function FacultyWave() {
   const rows = [faculties.slice(0, 3), faculties.slice(3, 6), faculties.slice(6)];
   return (
     <section className="overflow-hidden bg-silver py-14 lg:py-20" aria-labelledby="fac-h">
-      <div className="gutter mb-5 flex flex-wrap items-end justify-between gap-3"><h2 id="fac-h" className="display-md">Choose your faculty</h2><p dir="rtl" className="ar max-w-[40ch]">Business فتحت. كليتك لسه؟ دوس على اسمها وزن علينا لحد ما نفتحها.</p></div>
+      <div className="gutter mb-5 flex flex-wrap items-end justify-between gap-3"><h2 id="fac-h" className="display-md">Choose your faculty</h2><p className="max-w-[40ch]">Business is open now. Tap another faculty to ask for it.</p></div>
       <div className="-rotate-2 scale-[1.04]">
         {rows.map((r, k) => (
           <Marquee key={k} speed={[22, 27, 24][k]} reverse={k % 2 === 1} className={k === 1 ? "bg-navy text-ivory" : k === 2 ? "bg-burgundy text-ivory" : "bg-mist"}>

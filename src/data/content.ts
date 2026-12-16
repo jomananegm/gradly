@@ -36,9 +36,9 @@ export const policies: Record<"shipping" | "returns" | "privacy", { title: strin
     { h: "Exchanges and returns", p: ["The time limit, condition of the item and cost of return shipping are being finalised. They are confirmed on WhatsApp before your order is accepted."] },
     { h: "Personalised pieces", p: ["Pieces with a name, major or class year are made for one person. Any difference in how they can be returned will be stated clearly before you confirm."] } ] },
   privacy: { title: "Privacy", intro: "What this site stores, and what it does not.", draft: true, sections: [
-    { h: "On your device", p: ["Your order list and the last major you chose are saved in your browser so they are there when you come back. They are not sent to us until you press send in WhatsApp. Clearing your browser data removes them."] },
+    { h: "On your device", p: ["Your order list, the last major you chose and the contact details you type are saved in your browser so they are there when you come back. They are not sent to us until you press send in WhatsApp. Clearing your browser data removes them."] },
     { h: "Photos you add", p: ["Photos you choose in the designer or the idea box stay on your device while you work. If photo links are switched on, your pictures are uploaded when you press send, and anyone with the link can open them. Ask us to delete them at any time. For photos of children, only send pictures that you or your family own."] },
-    { h: "When you message us", p: ["Your WhatsApp message contains what you selected, including any name you typed. WhatsApp's own privacy policy applies to that chat."] },
+    { h: "When you message us", p: ["Your WhatsApp message contains what you selected, including your name, mobile number, university, major and city. WhatsApp's own privacy policy applies to that chat."] },
     { h: "Analytics", p: ["Google Analytics and Meta Pixel are supported but switched off. If GRADLY turns them on, this page will be updated and consent will be requested where required."] },
     { h: "Payments", p: ["This site does not collect card or payment details."] } ] },
 };

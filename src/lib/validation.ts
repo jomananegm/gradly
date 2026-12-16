@@ -17,15 +17,15 @@ export function validate(s: Selection, mode: "product" | "customize"): Errors {
   if (!s.size) e.size = "Choose a size.";
   else if (!p.sizes[s.size] || p.sizes[s.size] === "off") e.size = `${s.size} is not offered in this style.`;
   if (mode === "customize") {
-    if (needsMajor(s.design) && !s.faculty) e.faculty = "اختار كليتك.";
-    if (needsMajor(s.design) && !getMajor(s.faculty, s.major)) e.major = "التصميم ده محتاج تخصصك. اختاره من هنا.";
-    if (!s.design) e.design = "اختار تصميم للضهر.";
-    if (!s.year) e.year = "اختار سنة دفعتك.";
+    if (needsMajor(s.design) && !s.faculty) e.faculty = "Choose your faculty.";
+    if (needsMajor(s.design) && !getMajor(s.faculty, s.major)) e.major = "This design needs your major. Choose it here.";
+    if (!s.design) e.design = "Choose a back design.";
+    if (!s.year) e.year = "Choose your class year.";
   }
   if (s.name.trim().length > commerce.nameMaxLength) e.name = `Keep the name to ${commerce.nameMaxLength} characters.`;
   else if (!NAME.test(s.name)) e.name = "Use letters, numbers, spaces, dots or hyphens.";
-  if ((s.phrase ?? "").length > commerce.phraseMaxLength) e.phrase = `خليها ${commerce.phraseMaxLength} حرف بالكتير.`;
-  if ((s.sleeve ?? "").length > commerce.sleeveMaxLength) e.sleeve = `خليها ${commerce.sleeveMaxLength} حروف بالكتير.`;
+  if ((s.phrase ?? "").length > commerce.phraseMaxLength) e.phrase = `Keep it to ${commerce.phraseMaxLength} characters.`;
+  if ((s.sleeve ?? "").length > commerce.sleeveMaxLength) e.sleeve = `Keep it to ${commerce.sleeveMaxLength} characters.`;
   if (s.patches.length > commerce.maxPatches) e.patches = `Choose up to ${commerce.maxPatches} patches.`;
   if (!Number.isInteger(s.qty) || s.qty < 1 || s.qty > commerce.maxQty) e.qty = `Choose between 1 and ${commerce.maxQty}.`;
   return e;

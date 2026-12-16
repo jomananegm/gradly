@@ -1,11 +1,8 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { toys } from "@/data/play";
-import { site } from "@/data/config";
 import { motionPrefs, useAutoplay } from "@/lib/motion";
 import { MarkShape, PatchArt } from "./Stitch";
-import { tossCaps } from "./CapToss";
 
 type B = { el: HTMLElement; x: number; y: number; vx: number; vy: number; r: number; a: number; w: number; held: boolean };
 /** Patches fall in, bump into each other and can be thrown. They get shaken every few seconds. */
@@ -27,7 +24,7 @@ export function PatchPit() {
     };
     const loop = (t: number) => { raf = 0; if (!seen) return; const d = Math.min(0.032, (t - last) / 1000); last = t; step(d / 2); step(d / 2); bs.forEach(put); if (!motionPrefs.isPaused() || held) raf = requestAnimationFrame(loop); };
     const kick = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(loop); } };
-    shake.current = () => { bs.forEach((b) => { b.vy = -900 - Math.random() * 900; b.vx = (Math.random() - 0.5) * 1500; b.w = (Math.random() - 0.5) * 500; }); kick(); };
+    shake.current = () => { bs.forEach((b) => { b.vy = -380 - Math.random() * 520; b.vx = (Math.random() - 0.5) * 900; b.w = (Math.random() - 0.5) * 500; }); kick(); };
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; clearInterval(timer); if (seen) { if (motionPrefs.isPaused()) { rest(); return; } if (!dropped) { dropped = true; drop(); } kick(); timer = window.setInterval(() => { if (!held && !motionPrefs.isPaused()) shake.current(); }, 6500); } }, { threshold: 0.15 }); io.observe(el);
     const ro = new ResizeObserver(() => { W = el.clientWidth; H = el.clientHeight; bs.forEach((b) => { b.r = b.el.offsetWidth / 2; }); }); ro.observe(el);
     const pos = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -39,7 +36,7 @@ export function PatchPit() {
   }, [auto]);
   return (
     <section className="relative overflow-hidden bg-silver" aria-labelledby="pit-h">
-      <div className="gutter relative z-[6] flex flex-wrap items-end justify-between gap-5 pt-14 lg:pt-20"><div><h2 id="pit-h" className="display-xl max-w-[9ch]">Throw the patches</h2><p dir="rtl" className="ar mt-4 max-w-[42ch] text-lg">امسك واحدة وارميها. بريك خمس دقايق من المذاكرة، ماحدش شايفك.</p></div><div className="flex flex-wrap gap-3"><button type="button" className="btn btn-burgundy" onClick={(e) => { shake.current(); tossCaps(e.clientX / innerWidth || 0.5, 1); }}>هزهم كلهم</button><Link href="/customize" className="btn btn-navy">حطهم على بتاعي</Link></div></div>
+      <div className="gutter relative z-[6] flex flex-wrap items-end justify-between gap-5 pt-14 lg:pt-20"><div><h2 id="pit-h" className="display-xl max-w-[9ch]">Throw the patches</h2><p className="mt-5 max-w-[42ch] text-lg lg:mt-9">Grab one and throw it. Any two can go on your sleeve.</p></div></div>
       <div ref={box} className="relative h-[min(96vw,560px)] select-none sm:h-[460px]">
         {toys.map((t) => (
           <div key={t.id} data-toy className={`absolute left-0 top-0 grid cursor-grab touch-none place-items-center rounded-full will-change-transform active:cursor-grabbing ${t.big ? "size-[clamp(92px,23vw,158px)]" : "size-[clamp(70px,17vw,112px)]"}`} style={{ background: t.face, color: t.ink, boxShadow: `inset 0 0 0 5px ${t.face}, inset 0 0 0 7px ${t.ink}66, 0 5px 0 rgba(10,17,34,.35)`, transform: "translateY(-400px)" }}>
@@ -47,7 +44,6 @@ export function PatchPit() {
             {t.text ? <span dir="auto" className="heading pointer-events-none px-[17%] text-center text-[clamp(.74rem,2.3vw,1.06rem)] font-extrabold leading-[1.1]">{t.text}</span> : t.art ? <PatchArt id={t.art} year="2027" className="pointer-events-none w-[88%]" /> : <svg viewBox="-34 -34 68 68" className="pointer-events-none w-[64%]" stroke="currentColor" aria-hidden><MarkShape mark={t.mark!} orbit={false} /></svg>}
           </div>))}
       </div>
-      <p className="gutter bg-navy py-4 text-sm text-ivory"><span dir="rtl" className="ar">لسه ماشحناش حاجة، فمفيش ريفيوهات ومش هنألف. كن أول واحد ننزله ريبوست:</span> <a className="link" href={site.instagram.url} target="_blank" rel="noopener noreferrer">{site.instagram.handle}</a></p>
     </section>
   );
 }

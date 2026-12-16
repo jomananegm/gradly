@@ -32,7 +32,7 @@ export interface PreviewItem { slug: string; name: string; category: CategorySlu
 export interface Major { slug: string; name: string; mark: MarkId; line: string }
 export interface Faculty { slug: string; name: string; status: "open" | "next"; mark: MarkId; line: string; majors: Major[] }
 export type MarkId =
-  | "finance" | "accounting" | "marketing" | "management" | "economics" | "bis" | "international"
+  | "finance" | "accounting" | "marketing" | "management" | "economics" | "bis" | "mis" | "statistics" | "international"
   | "business" | "engineering" | "medicine" | "pharmacy" | "law" | "computing" | "arts" | "media" | "dentistry";
 export type DesignId = "crest" | "year" | "mark" | "retro" | "episode" | "pennants" | "doodle" | "roll" | "photo";
 

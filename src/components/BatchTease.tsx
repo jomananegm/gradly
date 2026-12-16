@@ -18,7 +18,7 @@ export function BatchTease() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-burgundy to-transparent" />
       <h2 id="batch-h" className="display-xl gutter absolute inset-x-0 top-10 lg:top-14">Bring the whole batch</h2>
       <div className="gutter relative -mt-16 grid gap-6 bg-gradient-to-t from-burgundy from-70% to-transparent pb-12 pt-16 lg:grid-cols-[1fr_1fr] lg:items-end lg:pb-16">
-        <p dir="rtl" className="ar max-w-[40ch] text-xl font-bold leading-relaxed">لموا الجروب. تصميم واحد، وكل واحد اسمه. اللي ماسك الدفعة يبعتلنا العدد والباقي علينا.</p>
+        <p dir="rtl" className="ar max-w-[40ch] text-xl font-bold leading-relaxed" style={{ textAlign: "left" }}>تصميم واحد، وكل واحد باسمه.</p>
         <div><label htmlFor="batch-n" className="heading flex items-baseline gap-3"><span className="min-w-[1.6em] font-display text-7xl font-medium leading-none lining-nums lg:text-8xl">{n}</span>people in your group</label>
           <input id="batch-n" type="range" min={10} max={150} step={5} value={n} onChange={(e) => { setOwn(true); set(+e.target.value); }} className="mt-3 h-11 w-full accent-ivory" /><Link href={`/batch?n=${n}`} className="btn btn-ivory mt-2">Plan an order for {n}</Link></div>
       </div>
