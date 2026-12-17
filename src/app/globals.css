@@ -109,3 +109,8 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Line that runs over a photo while the body is being found. */
+.scan { position: absolute; inset-inline: 0; height: 3px; background: #642b3b; box-shadow: 0 0 18px 6px rgba(100, 43, 59, 0.45); animation: scan 1.8s ease-in-out infinite alternate; }
+@keyframes scan { from { top: 2%; } to { top: 97%; } }
+@media (prefers-reduced-motion: reduce) { .scan { animation: none; top: 50%; } }

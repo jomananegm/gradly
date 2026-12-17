@@ -26,6 +26,7 @@ const FaqView = lazy(() => import("@/views/Info").then((m) => ({ default: m.FaqV
 const NotFoundView = lazy(() => import("@/views/Info").then((m) => ({ default: m.NotFoundView })));
 const PolicyView = lazy(() => import("@/views/Info").then((m) => ({ default: m.PolicyView })));
 const SizeGuideView = lazy(() => import("@/views/Info").then((m) => ({ default: m.SizeGuideView })));
+const FittingRoomView = lazy(() => import("@/views/FittingRoom").then((m) => ({ default: m.FittingRoomView })));
 function route(path: string) {
   const [a, b, c] = path.slice(1).split("/");
   if (!a) return <HomeView />;
@@ -34,7 +35,7 @@ function route(path: string) {
   if (a === "customize") return <CustomizeView />;
   if (a === "faculty") return c ? (getMajor(b, c) ? <MajorView faculty={b} major={c} /> : <NotFoundView />) : b ? (getFaculty(b) ? <FacultyView slug={b} /> : <NotFoundView />) : <FacultiesView />;
   if (a === "collections") return b ? (getCollection(b) ? <CollectionView slug={b} /> : <NotFoundView />) : <CollectionsView />;
-  const pages: Record<string, React.ReactNode> = { ideas: <IdeasView />, lookbook: <LookbookView />, batch: <BatchView />, order: <OrderView />, about: <AboutView />, "size-guide": <SizeGuideView />, faq: <FaqView />, contact: <ContactView /> };
+  const pages: Record<string, React.ReactNode> = { "fitting-room": <FittingRoomView />, ideas: <IdeasView />, lookbook: <LookbookView />, batch: <BatchView />, order: <OrderView />, about: <AboutView />, "size-guide": <SizeGuideView />, faq: <FaqView />, contact: <ContactView /> };
   if (pages[a]) return pages[a];
   if (a in policies) return <PolicyView id={a as keyof typeof policies} />;
   return <NotFoundView />;

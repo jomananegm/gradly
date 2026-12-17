@@ -6,7 +6,7 @@ import { FullLogo } from "./Logo";
 
 const cols: [string, [string, string][]][] = [
   ["Shop", [["/shop", "Shop all"], ...categories.map((c) => [`/shop/${c.slug}`, c.name] as [string, string])]],
-  ["GRADLY", [["/faculty", "Faculties"], ["/customize", "Customize"], ["/ideas", "Send your idea"], ["/batch", "Batch orders"], ["/lookbook", "Lookbook"], ["/about", "About"]]],
+  ["GRADLY", [["/faculty", "Faculties"], ["/customize", "Customize"], ["/fitting-room", "Fitting room"], ["/ideas", "Send your idea"], ["/batch", "Batch orders"], ["/lookbook", "Lookbook"], ["/about", "About"]]],
   ["Help", [["/size-guide", "Size guide"], ["/faq", "FAQ"], ["/contact", "Contact"], ["/shipping", "Shipping"], ["/returns", "Returns"], ["/privacy", "Privacy"]]],
 ];
 export function Footer() {

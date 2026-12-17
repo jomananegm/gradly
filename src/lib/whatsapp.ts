@@ -62,3 +62,6 @@ export function ideaMessage(i: Idea): string {
     ...(i.liked.length ? [`Designs I like: ${i.liked.join(", ")}`] : []), `Idea: ${i.text.trim()}`,
     ...(i.links?.length ? ["", "Pictures:", ...i.links] : i.photos ? ["", `I have ${i.photos} ${i.photos === 1 ? "picture" : "pictures"} to send here.`] : []), "", "Please send me the price and details."].join("\n");
 }
+/** Asks for size advice. Only what the visitor typed in the fitting room goes in, and only when they press the button. */
+export const sizeMessage = (piece: string, size: string | null, p: { height: string; weight: string }, usual: string, fitName: string) =>
+  ["Hi GRADLY, can you help me choose a size?", "", `Piece: ${piece}`, ...(size ? [`Size I picked: ${size}`] : []), ...(p.height ? [`Height: ${p.height} cm`] : []), ...(p.weight ? [`Weight: ${p.weight} kg`] : []), ...(usual ? [`My usual size: ${usual}`] : []), `I like it: ${fitName}`].join("\n");

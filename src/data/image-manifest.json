@@ -1,1357 +1,1379 @@
 {
- "3d/capital-black": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/capital-burgundy": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/capital-grey": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/capital-ivory": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/capital-lilac": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/capital-navy": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/capital-sky": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/crew-burgundy": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/crew-charcoal": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/crew-navy": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/faculty-burgundy": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/faculty-charcoal": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/faculty-ivory": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/sederi-black": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/set-burgundy": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/set-navy": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/tee-ivory": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/tee-navy": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/varsity-burgundy": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/varsity-navy": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/zip-burgundy": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/zip-charcoal": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "3d/zip-navy": {
-  "w": 1400,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400
-  ]
- },
- "campaigns/back-crest": {
-  "w": 1152,
-  "h": 1534,
-  "widths": [
-   160,
-   480,
-   900,
-   1152
-  ]
- },
- "campaigns/batch": {
-  "w": 1748,
-  "h": 584,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1748
-  ]
- },
- "campaigns/class-2027": {
-  "w": 1036,
-  "h": 1532,
-  "widths": [
-   160,
-   480,
-   900,
-   1036
-  ]
- },
- "campaigns/collar": {
-  "w": 812,
-  "h": 512,
-  "widths": [
-   160,
-   480,
-   812
-  ]
- },
- "campaigns/couple": {
-  "w": 1164,
-  "h": 1528,
-  "widths": [
-   160,
-   480,
-   900,
-   1164
-  ]
- },
- "campaigns/pair": {
-  "w": 1944,
-  "h": 1304,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1944
-  ]
- },
- "campaigns/plaque": {
-  "w": 1008,
-  "h": 1260,
-  "widths": [
-   160,
-   480,
-   900,
-   1008
-  ]
- },
- "campaigns/rack": {
-  "w": 1212,
-  "h": 1260,
-  "widths": [
-   160,
-   480,
-   900,
-   1212
-  ]
- },
- "campaigns/steps": {
-  "w": 2168,
-  "h": 1564,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   2168
-  ]
- },
- "campaigns/stitch-1": {
-  "w": 2868,
-  "h": 936,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   2200
-  ]
- },
- "campaigns/stitch-2": {
-  "w": 2868,
-  "h": 936,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   2200
-  ]
- },
- "campaigns/stitch-3": {
-  "w": 2868,
-  "h": 936,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   2200
-  ]
- },
- "campaigns/stitch-4": {
-  "w": 2868,
-  "h": 936,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   2200
-  ]
- },
- "campaigns/stitch-5": {
-  "w": 2868,
-  "h": 936,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   2200
-  ]
- },
- "campaigns/stitch-6": {
-  "w": 2868,
-  "h": 936,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   2200
-  ]
- },
- "campaigns/stitch-7": {
-  "w": 2868,
-  "h": 936,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   2200
-  ]
- },
- "campaigns/stitch-8": {
-  "w": 2868,
-  "h": 936,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   2200
-  ]
- },
- "campaigns/stitch-9": {
-  "w": 2868,
-  "h": 936,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   2200
-  ]
- },
- "campaigns/stitch-poster": {
-  "w": 758,
-  "h": 948,
-  "widths": [
-   160,
-   480,
-   758
-  ]
- },
- "campaigns/trio": {
-  "w": 1520,
-  "h": 728,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1520
-  ]
- },
- "campaigns/walk-poster": {
-  "w": 787,
-  "h": 984,
-  "widths": [
-   160,
-   480,
-   787
-  ]
- },
- "campaigns/wide": {
-  "w": 4148,
-  "h": 1300,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   2200
-  ]
- },
- "details/button-dark": {
-  "w": 900,
-  "h": 868,
-  "widths": [
-   160,
-   480,
-   900
-  ]
- },
- "details/button": {
-  "w": 988,
-  "h": 604,
-  "widths": [
-   160,
-   480,
-   900,
-   988
-  ]
- },
- "details/cords": {
-  "w": 976,
-  "h": 868,
-  "widths": [
-   160,
-   480,
-   900,
-   976
-  ]
- },
- "details/cuff": {
-  "w": 524,
-  "h": 452,
-  "widths": [
-   160,
-   480,
-   524
-  ]
- },
- "details/emblem": {
-  "w": 1144,
-  "h": 868,
-  "widths": [
-   160,
-   480,
-   900,
-   1144
-  ]
- },
- "details/fabric": {
-  "w": 1164,
-  "h": 604,
-  "widths": [
-   160,
-   480,
-   900,
-   1164
-  ]
- },
- "details/ivory-cords": {
-  "w": 800,
-  "h": 512,
-  "widths": [
-   160,
-   480,
-   800
-  ]
- },
- "details/lining": {
-  "w": 1064,
-  "h": 636,
-  "widths": [
-   160,
-   480,
-   900,
-   1064
-  ]
- },
- "details/piping": {
-  "w": 992,
-  "h": 868,
-  "widths": [
-   160,
-   480,
-   900,
-   992
-  ]
- },
- "details/stack": {
-  "w": 920,
-  "h": 868,
-  "widths": [
-   160,
-   480,
-   900,
-   920
-  ]
- },
- "details/tag": {
-  "w": 1020,
-  "h": 636,
-  "widths": [
-   160,
-   480,
-   900,
-   1020
-  ]
- },
- "details/zipper": {
-  "w": 524,
-  "h": 412,
-  "widths": [
-   160,
-   480,
-   524
-  ]
- },
- "hero/back": {
-  "w": 1152,
-  "h": 1534,
-  "widths": [
-   160,
-   480,
-   900,
-   1152
-  ]
- },
- "hero/group": {
-  "w": 2756,
-  "h": 1684,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   2200
-  ]
- },
- "inspo/campus": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/cassette": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/cinema": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/film": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/gameover": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/initials": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/lastepisode": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/leen": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/nickname": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/pennants": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/rollcall": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/signature": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/throwback": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "inspo/wasta": {
-  "w": 960,
-  "h": 1200,
-  "widths": [
-   160,
-   480,
-   900,
-   960
-  ]
- },
- "lookbook/burgundy-backpack": {
-  "w": 1540,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1540
-  ]
- },
- "lookbook/burgundy-portrait": {
-  "w": 1272,
-  "h": 1260,
-  "widths": [
-   160,
-   480,
-   900,
-   1272
-  ]
- },
- "lookbook/burgundy-reading": {
-  "w": 1520,
-  "h": 512,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1520
-  ]
- },
- "lookbook/ivory-back": {
-  "w": 888,
-  "h": 1564,
-  "widths": [
-   160,
-   480,
-   888
-  ]
- },
- "lookbook/ivory-steps": {
-  "w": 1080,
-  "h": 728,
-  "widths": [
-   160,
-   480,
-   900,
-   1080
-  ]
- },
- "lookbook/sederi-portrait": {
-  "w": 1156,
-  "h": 1680,
-  "widths": [
-   160,
-   480,
-   900,
-   1156
-  ]
- },
- "lookbook/sederi-shirt": {
-  "w": 1008,
-  "h": 972,
-  "widths": [
-   160,
-   480,
-   900,
-   1008
-  ]
- },
- "lookbook/set-burgundy": {
-  "w": 1028,
-  "h": 1564,
-  "widths": [
-   160,
-   480,
-   900,
-   1028
-  ]
- },
- "lookbook/set-navy": {
-  "w": 1000,
-  "h": 1564,
-  "widths": [
-   160,
-   480,
-   900,
-   1000
-  ]
- },
- "lookbook/varsity-skirt": {
-  "w": 900,
-  "h": 1564,
-  "widths": [
-   160,
-   480,
-   900
-  ]
- },
- "lookbook/walk": {
-  "w": 1788,
-  "h": 972,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1788
-  ]
- },
- "products/accessories/bag": {
-  "w": 676,
-  "h": 840,
-  "widths": [
-   160,
-   480,
-   676
-  ]
- },
- "products/accessories/box": {
-  "w": 668,
-  "h": 828,
-  "widths": [
-   160,
-   480,
-   668
-  ]
- },
- "products/accessories/cap": {
-  "w": 624,
-  "h": 780,
-  "widths": [
-   160,
-   480,
-   624
-  ]
- },
- "products/accessories/scarf": {
-  "w": 464,
-  "h": 572,
-  "widths": [
-   160,
-   464
-  ]
- },
- "products/accessories/socks": {
-  "w": 464,
-  "h": 572,
-  "widths": [
-   160,
-   464
-  ]
- },
- "products/accessories/tote": {
-  "w": 616,
-  "h": 768,
-  "widths": [
-   160,
-   480,
-   616
-  ]
- },
- "products/everyday/tee-back-ivory": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/everyday/tee-back-navy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/everyday/tee-ivory": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/everyday/tee-navy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/back-black": {
-  "w": 1152,
-  "h": 1534,
-  "widths": [
-   160,
-   480,
-   900,
-   1152
-  ]
- },
- "products/hoodies/back-burgundy": {
-  "w": 1152,
-  "h": 1534,
-  "widths": [
-   160,
-   480,
-   900,
-   1152
-  ]
- },
- "products/hoodies/back-charcoal": {
-  "w": 1152,
-  "h": 1534,
-  "widths": [
-   160,
-   480,
-   900,
-   1152
-  ]
- },
- "products/hoodies/back-grey": {
-  "w": 1152,
-  "h": 1534,
-  "widths": [
-   160,
-   480,
-   900,
-   1152
-  ]
- },
- "products/hoodies/back-ivory": {
-  "w": 1152,
-  "h": 1534,
-  "widths": [
-   160,
-   480,
-   900,
-   1152
-  ]
- },
- "products/hoodies/back-lilac": {
-  "w": 1152,
-  "h": 1534,
-  "widths": [
-   160,
-   480,
-   900,
-   1152
-  ]
- },
- "products/hoodies/back-navy": {
-  "w": 1152,
-  "h": 1534,
-  "widths": [
-   160,
-   480,
-   900,
-   1152
-  ]
- },
- "products/hoodies/back-sky": {
-  "w": 1152,
-  "h": 1534,
-  "widths": [
-   160,
-   480,
-   900,
-   1152
-  ]
- },
- "products/hoodies/capital-black": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/capital-burgundy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/capital-grey": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/capital-ivory": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/capital-lilac": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/capital-navy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/capital-sky": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/crew-back-burgundy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/crew-back-charcoal": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/crew-back-navy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/crew-burgundy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/crew-charcoal": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/crew-navy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/faculty-burgundy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/faculty-charcoal": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/faculty-ivory": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/zip-burgundy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/zip-charcoal": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/hoodies/zip-navy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/sederi/sederi-back-black": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/sederi/sederi-black": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/sets/set-burgundy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/sets/set-navy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/sets/skirt": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/sets/trousers": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/varsity/track": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/varsity/varsity-back-burgundy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/varsity/varsity-back-navy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/varsity/varsity-burgundy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- },
- "products/varsity/varsity-navy": {
-  "w": 1600,
-  "h": 1920,
-  "widths": [
-   160,
-   480,
-   900,
-   1400,
-   1600
-  ]
- }
+  "3d/capital-black": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/capital-burgundy": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/capital-grey": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/capital-ivory": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/capital-lilac": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/capital-navy": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/capital-sky": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/crew-burgundy": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/crew-charcoal": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/crew-navy": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/faculty-burgundy": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/faculty-charcoal": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/faculty-ivory": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/sederi-black": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/set-burgundy": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/set-navy": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/tee-ivory": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/tee-navy": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/varsity-burgundy": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/varsity-navy": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/zip-burgundy": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/zip-charcoal": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "3d/zip-navy": {
+    "w": 1400,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400
+    ]
+  },
+  "campaigns/back-crest": {
+    "w": 1152,
+    "h": 1534,
+    "widths": [
+      160,
+      480,
+      900,
+      1152
+    ]
+  },
+  "campaigns/batch": {
+    "w": 1748,
+    "h": 584,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1748
+    ]
+  },
+  "campaigns/class-2027": {
+    "w": 1036,
+    "h": 1532,
+    "widths": [
+      160,
+      480,
+      900,
+      1036
+    ]
+  },
+  "campaigns/collar": {
+    "w": 812,
+    "h": 512,
+    "widths": [
+      160,
+      480,
+      812
+    ]
+  },
+  "campaigns/couple": {
+    "w": 1164,
+    "h": 1528,
+    "widths": [
+      160,
+      480,
+      900,
+      1164
+    ]
+  },
+  "campaigns/pair": {
+    "w": 1944,
+    "h": 1304,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1944
+    ]
+  },
+  "campaigns/plaque": {
+    "w": 1008,
+    "h": 1260,
+    "widths": [
+      160,
+      480,
+      900,
+      1008
+    ]
+  },
+  "campaigns/rack": {
+    "w": 1212,
+    "h": 1260,
+    "widths": [
+      160,
+      480,
+      900,
+      1212
+    ]
+  },
+  "campaigns/steps": {
+    "w": 2168,
+    "h": 1564,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      2168
+    ]
+  },
+  "campaigns/stitch-1": {
+    "w": 2868,
+    "h": 936,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      2200
+    ]
+  },
+  "campaigns/stitch-2": {
+    "w": 2868,
+    "h": 936,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      2200
+    ]
+  },
+  "campaigns/stitch-3": {
+    "w": 2868,
+    "h": 936,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      2200
+    ]
+  },
+  "campaigns/stitch-4": {
+    "w": 2868,
+    "h": 936,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      2200
+    ]
+  },
+  "campaigns/stitch-5": {
+    "w": 2868,
+    "h": 936,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      2200
+    ]
+  },
+  "campaigns/stitch-6": {
+    "w": 2868,
+    "h": 936,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      2200
+    ]
+  },
+  "campaigns/stitch-7": {
+    "w": 2868,
+    "h": 936,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      2200
+    ]
+  },
+  "campaigns/stitch-8": {
+    "w": 2868,
+    "h": 936,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      2200
+    ]
+  },
+  "campaigns/stitch-9": {
+    "w": 2868,
+    "h": 936,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      2200
+    ]
+  },
+  "campaigns/stitch-poster": {
+    "w": 758,
+    "h": 948,
+    "widths": [
+      160,
+      480,
+      758
+    ]
+  },
+  "campaigns/trio": {
+    "w": 1520,
+    "h": 728,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1520
+    ]
+  },
+  "campaigns/walk-poster": {
+    "w": 787,
+    "h": 984,
+    "widths": [
+      160,
+      480,
+      787
+    ]
+  },
+  "campaigns/wide": {
+    "w": 4148,
+    "h": 1300,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      2200
+    ]
+  },
+  "details/button-dark": {
+    "w": 900,
+    "h": 868,
+    "widths": [
+      160,
+      480,
+      900
+    ]
+  },
+  "details/button": {
+    "w": 988,
+    "h": 604,
+    "widths": [
+      160,
+      480,
+      900,
+      988
+    ]
+  },
+  "details/cords": {
+    "w": 976,
+    "h": 868,
+    "widths": [
+      160,
+      480,
+      900,
+      976
+    ]
+  },
+  "details/cuff": {
+    "w": 524,
+    "h": 452,
+    "widths": [
+      160,
+      480,
+      524
+    ]
+  },
+  "details/emblem": {
+    "w": 1144,
+    "h": 868,
+    "widths": [
+      160,
+      480,
+      900,
+      1144
+    ]
+  },
+  "details/fabric": {
+    "w": 1164,
+    "h": 604,
+    "widths": [
+      160,
+      480,
+      900,
+      1164
+    ]
+  },
+  "details/ivory-cords": {
+    "w": 800,
+    "h": 512,
+    "widths": [
+      160,
+      480,
+      800
+    ]
+  },
+  "details/lining": {
+    "w": 1064,
+    "h": 636,
+    "widths": [
+      160,
+      480,
+      900,
+      1064
+    ]
+  },
+  "details/piping": {
+    "w": 992,
+    "h": 868,
+    "widths": [
+      160,
+      480,
+      900,
+      992
+    ]
+  },
+  "details/stack": {
+    "w": 920,
+    "h": 868,
+    "widths": [
+      160,
+      480,
+      900,
+      920
+    ]
+  },
+  "details/tag": {
+    "w": 1020,
+    "h": 636,
+    "widths": [
+      160,
+      480,
+      900,
+      1020
+    ]
+  },
+  "details/zipper": {
+    "w": 524,
+    "h": 412,
+    "widths": [
+      160,
+      480,
+      524
+    ]
+  },
+  "hero/back": {
+    "w": 1152,
+    "h": 1534,
+    "widths": [
+      160,
+      480,
+      900,
+      1152
+    ]
+  },
+  "hero/group": {
+    "w": 2756,
+    "h": 1684,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      2200
+    ]
+  },
+  "inspo/campus": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/cassette": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/cinema": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/film": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/gameover": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/initials": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/lastepisode": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/leen": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/nickname": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/pennants": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/rollcall": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/signature": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/throwback": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "inspo/wasta": {
+    "w": 960,
+    "h": 1200,
+    "widths": [
+      160,
+      480,
+      900,
+      960
+    ]
+  },
+  "lookbook/burgundy-backpack": {
+    "w": 1540,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1540
+    ]
+  },
+  "lookbook/burgundy-portrait": {
+    "w": 1272,
+    "h": 1260,
+    "widths": [
+      160,
+      480,
+      900,
+      1272
+    ]
+  },
+  "lookbook/burgundy-reading": {
+    "w": 1520,
+    "h": 512,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1520
+    ]
+  },
+  "lookbook/ivory-back": {
+    "w": 888,
+    "h": 1564,
+    "widths": [
+      160,
+      480,
+      888
+    ]
+  },
+  "lookbook/ivory-steps": {
+    "w": 1080,
+    "h": 728,
+    "widths": [
+      160,
+      480,
+      900,
+      1080
+    ]
+  },
+  "lookbook/sederi-portrait": {
+    "w": 1156,
+    "h": 1680,
+    "widths": [
+      160,
+      480,
+      900,
+      1156
+    ]
+  },
+  "lookbook/sederi-shirt": {
+    "w": 1008,
+    "h": 972,
+    "widths": [
+      160,
+      480,
+      900,
+      1008
+    ]
+  },
+  "lookbook/set-burgundy": {
+    "w": 1028,
+    "h": 1564,
+    "widths": [
+      160,
+      480,
+      900,
+      1028
+    ]
+  },
+  "lookbook/set-navy": {
+    "w": 1000,
+    "h": 1564,
+    "widths": [
+      160,
+      480,
+      900,
+      1000
+    ]
+  },
+  "lookbook/varsity-skirt": {
+    "w": 900,
+    "h": 1564,
+    "widths": [
+      160,
+      480,
+      900
+    ]
+  },
+  "lookbook/walk": {
+    "w": 1788,
+    "h": 972,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1788
+    ]
+  },
+  "products/accessories/bag": {
+    "w": 676,
+    "h": 840,
+    "widths": [
+      160,
+      480,
+      676
+    ]
+  },
+  "products/accessories/box": {
+    "w": 668,
+    "h": 828,
+    "widths": [
+      160,
+      480,
+      668
+    ]
+  },
+  "products/accessories/cap": {
+    "w": 624,
+    "h": 780,
+    "widths": [
+      160,
+      480,
+      624
+    ]
+  },
+  "products/accessories/scarf": {
+    "w": 464,
+    "h": 572,
+    "widths": [
+      160,
+      464
+    ]
+  },
+  "products/accessories/socks": {
+    "w": 464,
+    "h": 572,
+    "widths": [
+      160,
+      464
+    ]
+  },
+  "products/accessories/tote": {
+    "w": 616,
+    "h": 768,
+    "widths": [
+      160,
+      480,
+      616
+    ]
+  },
+  "products/everyday/tee-back-ivory": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/everyday/tee-back-navy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/everyday/tee-ivory": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/everyday/tee-navy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/back-black": {
+    "w": 1152,
+    "h": 1534,
+    "widths": [
+      160,
+      480,
+      900,
+      1152
+    ]
+  },
+  "products/hoodies/back-burgundy": {
+    "w": 1152,
+    "h": 1534,
+    "widths": [
+      160,
+      480,
+      900,
+      1152
+    ]
+  },
+  "products/hoodies/back-charcoal": {
+    "w": 1152,
+    "h": 1534,
+    "widths": [
+      160,
+      480,
+      900,
+      1152
+    ]
+  },
+  "products/hoodies/back-grey": {
+    "w": 1152,
+    "h": 1534,
+    "widths": [
+      160,
+      480,
+      900,
+      1152
+    ]
+  },
+  "products/hoodies/back-ivory": {
+    "w": 1152,
+    "h": 1534,
+    "widths": [
+      160,
+      480,
+      900,
+      1152
+    ]
+  },
+  "products/hoodies/back-lilac": {
+    "w": 1152,
+    "h": 1534,
+    "widths": [
+      160,
+      480,
+      900,
+      1152
+    ]
+  },
+  "products/hoodies/back-navy": {
+    "w": 1152,
+    "h": 1534,
+    "widths": [
+      160,
+      480,
+      900,
+      1152
+    ]
+  },
+  "products/hoodies/back-sky": {
+    "w": 1152,
+    "h": 1534,
+    "widths": [
+      160,
+      480,
+      900,
+      1152
+    ]
+  },
+  "products/hoodies/capital-black": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/capital-burgundy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/capital-grey": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/capital-ivory": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/capital-lilac": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/capital-navy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/capital-sky": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/crew-back-burgundy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/crew-back-charcoal": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/crew-back-navy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/crew-burgundy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/crew-charcoal": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/crew-navy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/faculty-burgundy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/faculty-charcoal": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/faculty-ivory": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/zip-burgundy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/zip-charcoal": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/hoodies/zip-navy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/sederi/sederi-back-black": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/sederi/sederi-black": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/sets/set-burgundy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/sets/set-navy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/sets/skirt": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/sets/trousers": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/varsity/track": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/varsity/varsity-back-burgundy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/varsity/varsity-back-navy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/varsity/varsity-burgundy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/varsity/varsity-navy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/sets/joggers-navy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  },
+  "products/sets/joggers-burgundy": {
+    "w": 1600,
+    "h": 1920,
+    "widths": [
+      160,
+      480,
+      900,
+      1400,
+      1600
+    ]
+  }
 }

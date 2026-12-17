@@ -1,0 +1,244 @@
+{
+ "capital-hoodie:burgundy": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/capital-burgundy.jpg"
+   }
+  ]
+ },
+ "capital-hoodie:navy": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/capital-navy.jpg"
+   }
+  ]
+ },
+ "capital-hoodie:ivory": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/capital-ivory.jpg"
+   }
+  ]
+ },
+ "capital-hoodie:black": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/capital-black.jpg"
+   }
+  ]
+ },
+ "capital-hoodie:sky": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/capital-sky.jpg"
+   }
+  ]
+ },
+ "capital-hoodie:lilac": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/capital-lilac.jpg"
+   }
+  ]
+ },
+ "capital-hoodie:grey": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/capital-grey.jpg"
+   }
+  ]
+ },
+ "faculty-hoodie:ivory": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/faculty-ivory.jpg"
+   }
+  ]
+ },
+ "faculty-hoodie:burgundy": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/faculty-burgundy.jpg"
+   }
+  ]
+ },
+ "faculty-hoodie:charcoal": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/faculty-charcoal.jpg"
+   }
+  ]
+ },
+ "business-crewneck:burgundy": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/crew-burgundy.jpg"
+   }
+  ]
+ },
+ "business-crewneck:navy": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/crew-navy.jpg"
+   }
+  ]
+ },
+ "business-crewneck:charcoal": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/crew-charcoal.jpg"
+   }
+  ]
+ },
+ "major-graphic-tee:ivory": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/tee-ivory.jpg"
+   }
+  ]
+ },
+ "major-graphic-tee:navy": {
+  "slot": "top",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/tee-navy.jpg"
+   }
+  ]
+ },
+ "faculty-varsity-jacket:navy-ivory": {
+  "slot": "outer",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/varsity-navy.jpg"
+   }
+  ]
+ },
+ "faculty-varsity-jacket:burgundy-ivory": {
+  "slot": "outer",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/varsity-burgundy.jpg"
+   }
+  ]
+ },
+ "finance-zip-hoodie:navy": {
+  "slot": "outer",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/zip-navy.jpg"
+   }
+  ]
+ },
+ "finance-zip-hoodie:burgundy": {
+  "slot": "outer",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/zip-burgundy.jpg"
+   }
+  ]
+ },
+ "finance-zip-hoodie:charcoal": {
+  "slot": "outer",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/zip-charcoal.jpg"
+   }
+  ]
+ },
+ "finance-sederi:black": {
+  "slot": "outer",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/sederi-black.jpg"
+   }
+  ]
+ },
+ "track-jacket:navy": {
+  "slot": "outer",
+  "steps": [
+   {
+    "category": "tops",
+    "image": "tryon/track.jpg"
+   }
+  ]
+ },
+ "tailored-trousers:navy": {
+  "slot": "bottom",
+  "steps": [
+   {
+    "category": "bottoms",
+    "image": "tryon/trousers.jpg"
+   }
+  ]
+ },
+ "campus-skirt:navy": {
+  "slot": "bottom",
+  "steps": [
+   {
+    "category": "bottoms",
+    "image": "tryon/skirt.jpg"
+   }
+  ]
+ },
+ "campus-sweat-set:navy": {
+  "slot": "set",
+  "steps": [
+   {
+    "category": "bottoms",
+    "image": "tryon/joggers-navy.jpg"
+   },
+   {
+    "category": "tops",
+    "image": "tryon/capital-navy.jpg"
+   }
+  ]
+ },
+ "campus-sweat-set:burgundy": {
+  "slot": "set",
+  "steps": [
+   {
+    "category": "bottoms",
+    "image": "tryon/joggers-burgundy.jpg"
+   },
+   {
+    "category": "tops",
+    "image": "tryon/capital-burgundy.jpg"
+   }
+  ]
+ }
+}

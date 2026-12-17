@@ -10,6 +10,7 @@ for (const [id, e] of Object.entries(m)) {
   for (const w of ws) await cp(`public/images/${id}-${w}.webp`, `preview/public/i/${n}${ws.length > 1 && w === ws[0] ? "s" : ""}.webp`);
 }
 await cp("public/brand", "preview/public/brand", { recursive: true });
+await cp("public/pose", "preview/public/pose", { recursive: true });
 await cp("public/video", "preview/public/video", { recursive: true });
 await writeFile("preview/shims/images.json", JSON.stringify(out));
 console.log(n, "images");

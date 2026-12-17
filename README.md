@@ -72,3 +72,4 @@ To add a CMS, replace the arrays in `src/data` with fetched data of the same sha
 - `docs/ASSETS.md` replacing images and video, with a checklist
 - `docs/UPLOADS.md` how pictures reach WhatsApp, and how to make it automatic
 - `docs/LAUNCH-CHECKLIST.md` what was tested and what is left before launch
+- `docs/FITTING-ROOM.md` the fitting room: how it is built, how to open AI pictures, tests and limits

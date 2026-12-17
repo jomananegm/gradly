@@ -107,6 +107,7 @@ export function ProductView({ slug }: { slug: string }) {
             <div className="mt-3"><label htmlFor="p-name" className="mb-1 flex justify-between text-sm"><span>Name (optional)</span><span className="tabular-nums">{sel.name.length}/{commerce.nameMaxLength}</span></label><input id="p-name" dir="auto" autoComplete="off" className="field" maxLength={commerce.nameMaxLength} value={sel.name} aria-invalid={!!err.name} onChange={(e) => set({ name: cleanName(e.target.value) })} />{err.name && <p className="err mt-1" role="alert">{err.name}</p>}</div>
             <details className="group mt-3"><summary className="flex min-h-11 list-none items-center justify-between text-sm [&::-webkit-details-marker]:hidden">Patches (optional){sel.patches.length > 0 && `, ${sel.patches.length} chosen`}<ChevronDown size={18} className="transition-transform group-open:rotate-180" /></summary><div className="pt-1"><PatchPicker value={sel.patches} year={sel.year ?? defaultYear} onChange={(v) => set({ patches: v })} /></div></details>
             <Link href={`/customize?product=${slug}&color=${sel.color}${sel.major ? `&major=${sel.major}` : ""}`} className="link mt-2 inline-block py-2 text-sm">Open the full customizer</Link>
+            <Link href={`/fitting-room?product=${slug}&color=${sel.color}`} className="link ms-5 mt-2 inline-block py-2 text-sm">Try it in the fitting room</Link>
           </div>
 
           <div ref={buy} className="pt-5">

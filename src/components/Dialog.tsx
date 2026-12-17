@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 
-/** Accessible side panel: traps focus, closes on Escape, returns focus. */
-export function Panel({ open, onClose, title, children, footer, side = "right" }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; footer?: React.ReactNode; side?: "right" | "left" }) {
+/** Traps focus, closes on Escape, stops the page behind from scrolling, returns focus. */
+export function useDialog(open: boolean, onClose: () => void) {
   const ref = useRef<HTMLDivElement>(null);
   const close = useRef(onClose); close.current = onClose;
   useEffect(() => {
@@ -25,6 +25,12 @@ export function Panel({ open, onClose, title, children, footer, side = "right" }
     document.addEventListener("keydown", key);
     return () => { document.removeEventListener("keydown", key); document.body.style.overflow = overflow; back?.focus?.({ preventScroll: true }); };
   }, [open]);
+  return ref;
+}
+
+/** Accessible side panel: traps focus, closes on Escape, returns focus. */
+export function Panel({ open, onClose, title, children, footer, side = "right" }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; footer?: React.ReactNode; side?: "right" | "left" }) {
+  const ref = useDialog(open, onClose);
   const x = side === "right" ? "100%" : "-100%";
   return (
     <AnimatePresence>

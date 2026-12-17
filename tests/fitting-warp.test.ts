@@ -1,0 +1,19 @@
+import { describe, expect, it } from "vitest";
+import garments from "@/data/fitting-garments.json";
+import { rigs } from "@/data/fitting-rigs";
+import { sizeFactor } from "@/lib/fitting/dress";
+import { dress, photoProblems, toBody, type Body, type Raster, type Wear } from "@/lib/fitting/warp";
+const solid = (w: number, h: number, c: [number, number, number], a = 255): Raster => { const data = new Uint8ClampedArray(w * h * 4); for (let i = 0; i < w * h; i++) data.set([...c, a], i * 4); return { w, h, data }; };
+const at = (r: Raster, x: number, y: number) => [...r.data.slice((y * r.w + x) * 4, (y * r.w + x) * 4 + 3)];
+const body: Body = { nose: [200, 80], mouth: [200, 92], ears: [[178, 78], [222, 78]], shoulder: [[145, 160], [255, 160]], elbow: [[125, 245], [275, 245]], wrist: [[110, 330], [290, 330]], hand: [[108, 350], [292, 350]], hip: [[168, 330], [232, 330]], knee: [[165, 450], [235, 450]], ankle: [[162, 570], [238, 570]] };
+const photo = solid(400, 620, [90, 140, 90]), person = new Uint8Array(400 * 620); for (let y = 30; y < 600; y++) for (let x = 110; x < 290; x++) person[y * 400 + x] = 255;
+const piece = (src: string, kind: Wear["kind"], size = 1): Wear => ({ img: solid(200, 220, [200, 20, 20]), rig: rigs[src], kind, size }), red = (p: number[]) => p[0] > 120 && p[1] < 60;
+const width = (r: Raster, y: number) => { let n = 0; for (let x = 0; x < r.w; x++) if (red(at(r, x, y))) n++; return n; };
+describe("clothes on a photo", () => {
+  it("has bend points for every garment picture", () => { for (const g of garments as unknown as { layers: Record<string, { src: string }[]> }[]) for (const l of Object.values(g.layers).flat()) expect(rigs[l.src], l.src).toBeTruthy(); });
+  it("covers the body, and leaves the face, the feet and the background alone", () => { const o = dress(photo, person, body, [piece("products/hoodies/capital-navy", "hoodie")]); expect(red(at(o, 200, 250))).toBe(true); expect(red(at(o, 122, 270))).toBe(true); for (const [x, y] of [[200, 84], [200, 560], [10, 10], [390, 600]]) expect(at(o, x, y)).toEqual([90, 140, 90]); expect(at(photo, 200, 250)).toEqual([90, 140, 90]); });
+  it("puts trousers on both legs down to the ankles", () => { const o = dress(photo, person, body, [piece("products/sets/joggers-navy", "joggers")]); for (const x of [165, 235]) for (const y of [360, 450, 555]) expect(red(at(o, x, y)), `${x},${y}`).toBe(true); expect(red(at(o, 200, 200))).toBe(false); });
+  it("sleeves follow the arm", () => { const up: Body = { ...body, elbow: [[60, 170], [275, 245]], wrist: [[15, 120], [290, 330]], hand: [[8, 112], [292, 350]] }, o = dress(photo, person, up, [piece("products/hoodies/crew-navy", "crew")]); expect(red(at(o, 55, 165))).toBe(true); expect(red(at(o, 100, 320))).toBe(false); });
+  it("a bigger size is wider", () => { const m = dress(photo, person, body, [piece("products/everyday/tee-navy", "tee")]), l = dress(photo, person, body, [piece("products/everyday/tee-navy", "tee", 1.12)]); expect(width(l, 280)).toBeGreaterThan(width(m, 280)); expect(sizeFactor("tops", "XL", "M")).toBeGreaterThan(1); expect(sizeFactor("tops", "S", "M")).toBeLessThan(1); expect(sizeFactor(undefined, "S", "M")).toBe(1); });
+  it("explains photos that cannot work", () => { const lm = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, visibility: 1 })), set = (i: number, x: number, y: number) => { lm[i] = { x, y, visibility: 1 }; }; set(11, 0.65, 0.25); set(12, 0.35, 0.25); set(23, 0.6, 0.5); set(24, 0.4, 0.5); set(15, 0.75, 0.5); set(16, 0.25, 0.5); set(27, 0.6, 0.95); set(28, 0.4, 0.95); expect(photoProblems(lm)).toEqual({ stop: undefined, tips: [] }); expect(toBody(lm, 100, 100).shoulder[0][0]).toBe(35); set(27, 0.6, 1.2); expect(photoProblems(lm).tips).toHaveLength(1); set(11, 0.3, 0.25); expect(photoProblems(lm).stop).toMatch(/back/); lm[23].visibility = 0.1; expect(photoProblems(lm).stop).toMatch(/whole body/); });
+});

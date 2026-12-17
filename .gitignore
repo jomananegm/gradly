@@ -7,3 +7,4 @@ preview/dist
 next-env.d.ts
 preview/public
 preview/shims/images.json
+public/pose

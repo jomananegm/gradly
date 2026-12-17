@@ -1,0 +1,8 @@
+project_id = "gradly"
+
+[auth]
+enable_anonymous_sign_ins = true
+
+# The function checks the caller itself, because the provider's webhook and the cleanup job carry no user token.
+[functions.tryon]
+verify_jwt = false
